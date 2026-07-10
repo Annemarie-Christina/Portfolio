@@ -1,0 +1,9 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/fonts' as *;
+
+body {
+  font-family: $font-primary;
+  color: $text-color;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
