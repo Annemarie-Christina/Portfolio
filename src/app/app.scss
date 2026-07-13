@@ -1,0 +1,369 @@
+@use './styles/abstracts/variables' as *;
+
+.portfolio-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #18222f; // Premium dark slate color matching Figma mockup
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+// Hero Section
+.hero-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 80px 40px 100px;
+  box-sizing: border-box;
+}
+
+// Top Widgets
+.top-widgets {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+// Logo Styling
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+
+  .logo-svg {
+    width: 28px;
+    height: 28px;
+    color: #85a9d6; // Matches circular backdrop
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1px;
+  }
+}
+
+// Social Floating Sidebar
+.social-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: absolute;
+  right: 0;
+  top: 80px;
+
+  .social-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+
+    .social-icon-img {
+      width: 28px;
+      height: 28px;
+      transition: filter 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      
+      .social-icon-img {
+        filter: brightness(1.2);
+      }
+    }
+  }
+}
+
+// Hero Layout
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero-left {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.avatar-backdrop {
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background-color: #85a9d6; // Soft blue-grey circular backdrop from Figma
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  .avatar-img {
+    width: 95%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: -15px;
+    border-radius: 0 0 220px 220px;
+  }
+}
+
+.hero-right {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 80px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 15px;
+  letter-spacing: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+// Scroll Indicator
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.scroll-capsule {
+  width: 30px;
+  height: 52px;
+  border: 2px solid rgba(148, 163, 184, 0.4);
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .arrow-down {
+    width: 16px;
+    height: 16px;
+    color: #94a3b8;
+    animation: scrollBounce 2s infinite;
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(-6px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+// Bottom Navigation Bar
+.bottom-nav {
+  background-color: #85a9d6; // Soft blue matching circular backdrop
+  padding: 18px 40px;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 10;
+  box-shadow: 0 -10px 30px -10px rgba(0, 0, 0, 0.3);
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .nav-logo {
+    .logo {
+      color: #111827;
+
+      .logo-svg {
+        color: #111827;
+      }
+
+      .logo-sub {
+        color: #475569;
+      }
+    }
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 40px;
+
+    .nav-link {
+      color: #1f2937;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease, transform 0.2s ease;
+
+      &:hover {
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .nav-languages {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+
+    .lang-separator {
+      opacity: 0.5;
+    }
+
+    .lang-option {
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #ffffff;
+      }
+
+      &.active {
+        color: #111827;
+      }
+    }
+  }
+}
+
+// Responsiveness / Media Queries
+@media (max-width: 1024px) {
+  .hero-content {
+    gap: 40px;
+  }
+
+  .avatar-backdrop {
+    width: 340px;
+    height: 340px;
+  }
+
+  .hero-title {
+    font-size: 60px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    letter-spacing: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 120px 24px 60px;
+  }
+
+  .top-widgets {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .social-sidebar {
+    position: relative;
+    top: 0;
+    right: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 10px;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-left {
+    justify-content: center;
+  }
+
+  .avatar-backdrop {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-right {
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+
+  .bottom-nav {
+    padding: 16px 24px;
+
+    .nav-container {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nav-menu {
+      gap: 20px;
+    }
+  }
+}

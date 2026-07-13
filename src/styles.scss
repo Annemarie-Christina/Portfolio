@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+@use './app/styles/abstracts/variables' as *;
+@use './app/styles/abstracts/fonts';
+@use './app/styles/base/typography';
+
+html, body {
+  height: 100%;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: $bg-color;
+}
+
+main, .main {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}
