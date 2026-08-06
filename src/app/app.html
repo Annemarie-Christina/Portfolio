@@ -1,96 +1,41 @@
-<div class="portfolio-container">
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <!-- Top Right Corner Widgets -->
-    <div class="top-widgets">
-      <!-- Top Right Logo -->
-      <div class="hero-logo-wrapper">
-        <div class="logo">
-          <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          <div class="logo-text">
-            <span class="logo-name">C.Fohrer</span>
-            <span class="logo-sub">developer</span>
-          </div>
-        </div>
-      </div>
+<section class="hero">
+  <!-- Left Column: Profile image with circular blue background -->
+  <div class="hero_left">
+    <div class="circle-bg"></div>
+    <img class="profile-img" src="imgs/profil_foto.png" alt="Christina-Annemarie Halip">
+  </div>
 
-      <!-- Social Floating Sidebar -->
-      <div class="social-sidebar">
-        <a href="mailto:contact@cfohrer.dev" class="social-link" aria-label="Email">
-          <img src="public/icon/mail.svg" alt="Email" class="social-icon-img">
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-          <img src="public/icon/github.svg" alt="GitHub" class="social-icon-img">
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-          <img src="public/icon/linkedin.svg" alt="LinkedIn" class="social-icon-img">
-        </a>
-      </div>
+  <!-- Right Column: Logo, Name, Title, and Scroll Indicator -->
+  <div class="hero_right">
+    <!-- Top Logo Block -->
+    <div class="logo-box">
+      <img class="logo-img" src="icon/Logo mob.svg" alt="Logo">
     </div>
 
-    <!-- Main Content Area -->
-    <div class="hero-content">
-      <!-- Left side: Avatar Photo with Backdrop -->
-      <div class="hero-left">
-        <div class="avatar-backdrop">
-          <img src="public/imgs/claudia_portrait.jpg" alt="Claudia Fohrer" class="avatar-img">
-        </div>
-      </div>
-
-      <!-- Right side: Headers -->
-      <div class="hero-right">
-        <h1 class="hero-title">Claudia Fohrer</h1>
-        <h2 class="hero-subtitle">FRONTEND DEVELOPER</h2>
-      </div>
+    <!-- Center Info Block -->
+    <div class="info-box">
+      <h1 class="name">Christina-Annemarie Halip</h1>
+      <h2 class="title">FRONTEND DEVELOPER</h2>
     </div>
 
-    <!-- Scroll Down Indicator -->
-    <div class="scroll-indicator">
+    <!-- Bottom Scroll Down Block -->
+    <div class="scroll-box">
       <div class="scroll-capsule">
-        <svg class="arrow-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <polyline points="19 12 12 19 5 12"></polyline>
-        </svg>
+        <img class="scroll-arrow" src="icon/arrow-down.svg" alt="Scroll Down">
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="bottom-nav">
-    <div class="nav-container">
-      <!-- Bottom Left Logo -->
-      <div class="nav-logo">
-        <div class="logo">
-          <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          <div class="logo-text">
-            <span class="logo-name">C.Fohrer</span>
-            <span class="logo-sub">developer</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Navigation Links -->
-      <div class="nav-menu">
-        <a href="#why-me" class="nav-link">Why me</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </div>
-
-      <!-- Language Selector -->
-      <div class="nav-languages">
-        <span class="lang-option">DE</span>
-        <span class="lang-separator">|</span>
-        <span class="lang-option active">EN</span>
-      </div>
-    </div>
-  </nav>
-</div>
-
-<router-outlet />
+  <!-- Floating Social Sidebar (Top-Right) -->
+  <div class="social-sidebar">
+    <a href="mailto:halip.annemarie@gmail.com" class="social-link" title="Email">
+      <img src="icon/mail.svg" alt="Email">
+    </a>
+    <a href="https://github.com/ChristinaHalip" target="_blank" class="social-link" title="GitHub">
+      <img src="icon/github.svg" alt="GitHub">
+    </a>
+    <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link" title="LinkedIn">
+      <img src="icon/linkedin.svg" alt="LinkedIn">
+    </a>
+  </div>
+</section>
