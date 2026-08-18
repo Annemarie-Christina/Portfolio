@@ -1,15 +1,17 @@
 @font-face {
-  font-family: 'Anta';
+  font-family: 'Anta-Regular';
   src: url('/fonts/Anta-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Josefin Sans';
+  font-family: 'JosefinSans-Regular';
   src: url('/fonts/JosefinSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -26,6 +28,6 @@
   font-style: normal;
 }
 
-$font-primary: 'Josefin Sans', sans-serif;
-$font-title: 'Anta', sans-serif;
+$font-primary: 'JosefinSans-Regular', sans-serif;
+$font-title: 'Anta-Regular', sans-serif;
 
