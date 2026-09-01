@@ -1,10 +1,9 @@
-<section class="hero">
+<section id="hero" class="hero">
   <div class="hero-content">
     <!-- Left Column: Profile image with circular blue background -->
-    <div class="hero_left">
-      <div class="photo-container" [class.clicked]="isClicked()" (click)="toggleClicked()">
-        <div class="shape-bg"></div>
-        <img class="profile-img" src="imgs/profil_foto.png" alt="Christina Annemarie Halip" width="407" height="561">
+        <div class="hero_left">
+      <div class="photo-container" [class.clicked]="isClicked()" [class.menu-open]="isMenuOpen()" (click)="toggleClicked()">
+        <img class="profile-img" src="imgs/profil_foto.png" alt="Annemarie Halip" width="535" height="683">
       </div>
     </div>
 
@@ -14,20 +13,20 @@
       <div class="logo-box">
         <div class="logo-container">
           <div class="logo-icon">
-            <img src="icon/logo-braces.svg" alt="Logo Braces">
+            <img src="icon/logo-braces.svg?v=5" alt="Logo Braces">
           </div>
           <div class="logo-overlay">
-            <img src="icon/logo-overlay.svg" alt="Logo Overlay">
+            <img src="icon/logo-overlay.svg?v=5" alt="Logo Overlay">
           </div>
           <div class="logo-text">
-            <img src="icon/logo-text.svg" alt="Logo Text">
+            <img src="icon/logo-text.svg?v=5" alt="Logo Text">
           </div>
         </div>
       </div>
 
       <!-- Center Info Block -->
       <div class="info-box">
-        <h1 class="name">Christina Annemarie Halip</h1>
+        <h1 class="name">Annemarie Halip</h1>
         <h2 class="title">FRONTEND DEVELOPER</h2>
       </div>
 
@@ -44,15 +43,15 @@
   </div>
 
   <!-- Floating Social Sidebar (Top-Right) -->
-  <div class="social-icons">
-    <a href="mailto:halip.annemarie@gmail.com" class="social-link" title="Email" aria-label="Email">
+    <div class="social-icons">
+    <a href="mailto:annehalip@gmail.com" class="social-link" title="Email" aria-label="Email">
       <svg class="social-icon mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
         <circle class="bg-circle" cx="50" cy="50" r="45" />
-        <rect class="icon-shape stroke-shape" x="26" y="34" width="48" height="32" rx="3" />
-        <path class="icon-shape stroke-shape" d="M26 36l24 16 24-16" />
+        <rect class="icon-shape stroke-shape" x="20" y="30" width="60" height="40" rx="4" />
+        <path class="icon-shape stroke-shape" d="M20 32.5l30 20 30-20" />
       </svg>
     </a>
-    <a href="https://github.com/ChristinaHalip" target="_blank" class="social-link" title="GitHub" aria-label="GitHub">
+    <a href="https://github.com/Annemarie-Christina" target="_blank" class="social-link" title="GitHub" aria-label="GitHub">
       <svg class="social-icon github" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
         <circle class="bg-circle" cx="15" cy="15" r="14.25" />
         <path class="icon-path" fill-rule="evenodd" clip-rule="evenodd" d="M11.25 21.9031C11.25 21.3749 11.67 20.9482 12.19 20.9482C12.71 20.9482 13.13 21.3749 13.13 21.9031C13.13 22.4314 12.71 22.8581 12.19 22.8581C11.67 22.8581 11.25 22.4314 11.25 21.9031ZM20.46 29.4209C20.21 29.492 19.96 29.5428 19.69 29.5428C18.14 29.5428 16.88 28.2628 16.88 26.6881V23.2238C16.88 22.0251 17.64 21.0091 18.69 20.6333C20.7 19.9424 22.51 18.2154 22.51 16.1937V14.2838C22.51 13.3796 22.15 12.5364 21.57 11.8253V9.67152C21.57 8.62513 20.73 8.2594 19.69 8.86895L18.25 9.71216C17.79 9.59025 17.33 9.51913 16.87 9.51913H13.12C12.67 9.51913 12.2 9.59025 11.74 9.71216L10.3 8.86895C9.26 8.2594 8.42 8.62513 8.42 9.67152V11.8253C7.85 12.5466 7.48 13.3898 7.48 14.2838V16.1937C7.48 17.5753 8.33 18.8249 9.51 19.6986C9.75 19.8713 9.92 20.1558 9.92 20.4809C9.92 21.0091 9.5 21.4358 8.98 21.4358C8.72 21.4358 8.48 21.3241 8.31 21.1412C6.73 19.9221 5.61 18.1646 5.61 16.1937V14.2838C5.61 13.1764 5.96 12.1402 6.55 11.2259V8.39147C6.55 6.28852 8.23 5.56722 10.3 6.78632L11.91 7.73112C12.31 7.66001 12.71 7.61937 13.11 7.61937H16.86C17.26 7.61937 17.66 7.66001 18.06 7.73112L19.67 6.78632C21.74 5.56722 23.42 6.28852 23.42 8.39147V11.2259C24 12.1402 24.36 13.1764 24.36 14.2838V16.1937C24.36 19.0281 22.06 21.446 19.35 22.4111C19 22.5533 18.75 22.8987 18.75 23.3051V26.678C18.75 27.2062 19.17 27.6329 19.69 27.6329C19.77 27.6329 19.84 27.6126 19.91 27.5923M10.62 27.7955C10.64 27.7955 10.67 27.8056 10.69 27.8056C11 27.8056 11.25 27.5516 11.25 27.2367C11.25 26.9218 11 26.6678 10.69 26.6678C10.69 26.6678 10.69 26.6678 10.68 26.6678C7.56 26.5865 7.56 22.8683 6.56 22.8683C6.04 22.8683 5.62 22.4416 5.62 21.9133C5.62 21.385 6.04 20.9583 6.56 20.9583H7.03C8.91 20.9583 8.64 24.768 11.25 24.768C12.29 24.768 13.13 25.6214 13.13 26.678V28.3441C13.13 29.2685 12.4 30.0102 11.49 30.0102C11.39 30.0102 11.3 29.9898 11.21 29.9695" />
@@ -67,41 +66,1112 @@
   </div>
 
   <!-- Bottom Navigation Bar (1440x104px) -->
-  <nav class="navbar">
-    <!-- Left Logo -->
-    <div class="nav-logo">
-      <div class="logo-container">
+      <nav class="navbar" [class.menu-open]="isMenuOpen()">
+    <div class="nav-content">
+      <div class="nav-container">
+        <!-- Left Logo -->
+        <div class="nav-logo">
+          <div class="logo-container">
+            <div class="logo-icon">
+              <img src="icon/logo-braces.svg?v=5" alt="Logo Braces">
+            </div>
+            <div class="logo-overlay logo-overlay-dark">
+              <img src="icon/logo-dark.svg?v=6" alt="Logo Overlay">
+            </div>
+            <div class="logo-overlay logo-overlay-light">
+              <img src="icon/logo-overlay.svg?v=5" alt="Logo Overlay">
+            </div>
+            <div class="logo-text logo-text-dark">
+              <img src="icon/logo-text-dark-sub.svg?v=6" alt="Logo Text">
+            </div>
+            <div class="logo-text logo-text-light">
+              <img src="icon/logo-text.svg?v=5" alt="Logo Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Hamburger Menu Icon for Mobile -->
+        <div class="menu-toggle-container">
+          <button class="menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle Menu">
+            @if (isMenuOpen()) {
+              <img src="icon/close-icon.png" alt="Close Menu" class="menu-icon-img">
+            } @else {
+              <img src="icon/symple menu.png" alt="Menu" class="menu-icon-img default-icon">
+              <img src="icon/menu-icon.png" alt="Menu Hover" class="menu-icon-img hover-icon">
+            }
+          </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown list under .nav-container -->
+        <ul class="mobile-menu-list" [class.open]="isMenuOpen()">
+          <div class="mobile-links">
+            @if (currentLang() === 'DE') {
+              <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); isMenuOpen.set(false)">Warum ich</a>
+              <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); isMenuOpen.set(false)">Fähigkeiten</a>
+              <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); isMenuOpen.set(false)">Projekte</a>
+              <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); isMenuOpen.set(false)">Kontakt</a>
+            } @else {
+              <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); isMenuOpen.set(false)">Why me</a>
+              <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); isMenuOpen.set(false)">Skills</a>
+              <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); isMenuOpen.set(false)">Projects</a>
+              <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); isMenuOpen.set(false)">Contact</a>
+            }
+          </div>
+          <div class="mobile-lang">
+            <span class="lang-item" [class.active]="currentLang() === 'DE'" (click)="setLanguage('DE')">DE</span>
+            <span class="lang-item" [class.active]="currentLang() === 'EN'" (click)="setLanguage('EN')">EN</span>
+          </div>
+        </ul>
+      </div>
+
+      <!-- Center Links -->
+      <div class="nav-links">
+        @if (currentLang() === 'DE') {
+          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="activeSection.set('why-me')">Warum ich</a>
+          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="activeSection.set('skills')">Fähigkeiten</a>
+          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="activeSection.set('projects')">Projekte</a>
+          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="activeSection.set('contact')">Kontakt</a>
+        } @else {
+          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="activeSection.set('why-me')">Why me</a>
+          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="activeSection.set('skills')">Skills</a>
+          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="activeSection.set('projects')">Projects</a>
+          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="activeSection.set('contact')">Contact</a>
+        }
+      </div>
+
+      <!-- Right Language Selector -->
+      <div class="lang-selector">
+        <span class="lang-item" [class.active]="currentLang() === 'DE'" (click)="setLanguage('DE')">DE</span>
+        <span class="lang-item" [class.active]="currentLang() === 'EN'" (click)="setLanguage('EN')">EN</span>
+      </div>
+    </div>
+  </nav>
+</section>
+
+<section id="why-me" class="why-me-section">
+  @if (currentLang() === 'DE') {
+    <h2>Warum ich</h2>
+  } @else {
+    <h2>Why me</h2>
+  }
+
+  <div class="why-me-content">
+    <div class="why-me-left">
+                  <div class="location-box">
+        <div class="location-icon-wrapper">
+          <img src="icons/ellipse.txt.png" alt="" class="location-bg-ellipse">
+          @if (activeState() === 'remote') {
+            <div class="location-pin-container remote-container">
+              <img src="text-anim/remote.png" alt="Remote Icon" class="location-icon remote-icon">
+            </div>
+          } @else if (activeState() === 'relocate') {
+            <div class="location-pin-container relocate-container">
+              <img src="text-anim/reise.png" alt="Relocate Icon" class="location-icon relocate-icon">
+            </div>
+          } @else {
+            <div class="location-pin-container">
+              <img src="icons/location.png" alt="Location Icon" class="location-icon">
+              <img src="text-anim/location1.png" alt="" class="location-base-ellipse">
+            </div>
+          }
+        </div>
+        <p class="location-text">
+          <span class="highlight">{{ locationText().substring(0, getHighlightLength()) }}</span>{{ locationText().substring(getHighlightLength()) }}<span class="cursor">|</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="why-me-right">
+      <p class="description">
+        @if (currentLang() === 'DE') {
+          Warum begeistert dich das Programmieren? Du kannst einige wichtige Eigenschaften nennen wie: analytisches Denken, Kreativität, Ausdauer und Teamfähigkeit. Eine lösungsorientierte Denkweise ist immer von Vorteil.
+        } @else {
+          Why are you passionate about coding? You can include some key traits like: analytical thinking, creativity, persistence and collaboration. A problem-solving mindset is always nice to have.
+        }
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  @if (currentLang() === 'DE') {
+    <h2>Fähigkeiten</h2>
+  } @else {
+    <h2>My Skills</h2>
+  }
+
+  <div class="skills-content">
+    <!-- Left column: Skills Grid -->
+    <div class="skills-grid">
+      <!-- Skill 1: Angular -->
+      <div class="skill-item">
+        <img src="skill-icons/angular.png" alt="Angular Logo" class="skill-icon angular-icon">
+        <span class="skill-name">Angular</span>
+      </div>
+      <!-- Skill 2: TypeScript -->
+      <div class="skill-item">
+        <img src="skill-icons/typescript.png" alt="TypeScript Logo" class="skill-icon ts-icon">
+        <span class="skill-name">TypeScript</span>
+      </div>
+      <!-- Skill 3: JavaScript -->
+      <div class="skill-item">
+        <img src="skill-icons/js.png" alt="JavaScript Logo" class="skill-icon js-icon">
+        <span class="skill-name">JavaScript</span>
+      </div>
+      <!-- Skill 4: HTML -->
+      <div class="skill-item">
+        <img src="skill-icons/html.png" alt="HTML Logo" class="skill-icon html-icon">
+        <span class="skill-name">HTML</span>
+      </div>
+      <!-- Skill 5: CSS -->
+      <div class="skill-item">
+        <img src="skill-icons/css.png" alt="CSS Logo" class="skill-icon css-icon">
+        <span class="skill-name">CSS</span>
+      </div>
+      <!-- Skill 6: REST-API -->
+      <div class="skill-item">
+        <img src="skill-icons/api.png" alt="REST-API Logo" class="skill-icon api-icon">
+        <span class="skill-name">REST-API</span>
+      </div>
+      <!-- Skill 7: Supabase -->
+      <div class="skill-item">
+        <img src="skill-icons/superbase.png" alt="Supabase Logo" class="skill-icon supabase-icon">
+        <span class="skill-name">Supabase</span>
+      </div>
+      <!-- Skill 8: Git -->
+      <div class="skill-item">
+        <img src="skill-icons/git.png" alt="Git Logo" class="skill-icon git-icon">
+        <span class="skill-name">Git</span>
+      </div>
+    </div>
+
+    <!-- Right column: Currently Learning circle -->
+    <div class="learning-circle-container">
+      <div class="learning-circle">
+        <p class="learning-title">
+          @if (currentLang() === 'DE') {
+            Was ich derzeit lerne
+          } @else {
+            What I am currently learning
+          }
+        </p>
+
+        <div class="learning-row">
+          <p class="learning-desc">
+            @if (currentLang() === 'DE') {
+              Zeige, dass du motiviert bist, deine Fähigkeiten kontinuierlich zu verbessern, innovative Lösungen zu implementieren und über neue Technologien auf dem Laufenden zu bleiben.
+            } @else {
+              Show that you are motivated to continually improve your skills, implement innovative solutions and stay abreast of new technologies.
+            }
+          </p>
+
+          <div class="learning-ellipse-learn">
+            <div class="learning-grid">
+              <!-- Angular -->
+              <div class="learning-item">
+                <img src="skill-icons/angular.png" alt="Angular Logo" class="learning-icon-img angular-learn-icon">
+                <span class="learning-name">Angular</span>
+              </div>
+
+              <!-- TS -->
+              <div class="learning-item">
+                <img src="skill-icons/typescript.png" alt="TypeScript Logo" class="learning-icon-img ts-learn-icon">
+                <span class="learning-name">TS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#contact" class="talk-btn">
+    @if (currentLang() === 'DE') {
+      Kontaktieren
+    } @else {
+      Let's talk
+    }
+  </a>
+</section>
+
+<section id="projects" class="projects-section">
+  @if (currentLang() === 'DE') {
+    <h2>Meine Projekte</h2>
+  } @else {
+    <h2>My Projects</h2>
+  }
+
+  <div class="projects-container">
+    <!-- Centered project tabs -->
+        <div class="projects-tabs">
+      <div class="project-tab" [class.active]="activeProject() === 1" (click)="setActiveProject(1)">
+        <span class="project-num">1.</span>
+        <span class="project-name">Bestell App</span>
+        <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
+      </div>
+      <div class="project-tab" [class.active]="activeProject() === 2" (click)="setActiveProject(2)">
+        <span class="project-num">2.</span>
+        <span class="project-name">Pokedex</span>
+        <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
+      </div>
+      <div class="project-tab" [class.active]="activeProject() === 3" (click)="setActiveProject(3)">
+        <span class="project-num">3.</span>
+        <span class="project-name">El Pollo Loco</span>
+        <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
+      </div>
+      <div class="project-tab" [class.active]="activeProject() === 4" (click)="setActiveProject(4)">
+        <span class="project-num">4.</span>
+        <span class="project-name">Join</span>
+        <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-details-container">
+    @switch (activeProject()) {
+      @case (1) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein Echtzeit-Chat-Messenger inspiriert von Slack. Ermöglicht Benutzern das Erstellen von Channels, Direktnachrichten, Thread-Antworten und das Teilen von Dateien.
+                } @else {
+                  A real-time chat messenger inspired by Slack. Allows users to create channels, send direct messages, reply in threads, and share files.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Entwicklung in einem Team mit agilen Methoden (Scrum). Klare Verteilung der Aufgaben und regelmäßige Code Reviews zur Qualitätssicherung.
+                } @else {
+                  Developed in a team using agile methodologies (Scrum). Clear task distribution and regular code reviews to ensure quality.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Vertiefte Kenntnisse in Angular, asynchroner Programmierung mit RxJS und Echtzeit-Datenbanken (Firebase Firestore) für Instant Messaging.
+                } @else {
+                  Deepened knowledge of Angular, asynchronous programming with RxJS, and real-time databases (Firebase Firestore) for instant messaging.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://christina-annemariehalip.developerakademie.net/bestellapp/" target="_blank" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>DA Bubble</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                Angular, TypeScript, Firebase
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 3 Wochen } @else { 3 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/typescript.png" alt="TypeScript" class="tech-icon">
+                <img src="skill-icons/angular.png" alt="Angular" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/bestelapp.png" alt="DABubble Mockup" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+      @case (2) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein interaktives Pokedex, das Daten der RESTful PokeAPI nutzt. Bietet Such- und Filterfunktionen sowie detaillierte Statistiken und Typ-Diagramme der einzelnen Pokémon.
+                } @else {
+                  An interactive Pokédex using data from the RESTful PokéAPI. Features search and filter capabilities, detailed stats, and type diagrams for individual Pokémon.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Strukturierte Entwicklung mit asynchroner Datenverarbeitung und Caching, um API-Aufrufe zu minimieren und die Ladezeiten zu verkürzen.
+                } @else {
+                  Structured development around asynchronous data fetching and caching to minimize API requests and optimize loading performance.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Beherrschung von asynchronem JavaScript (Promises, async/await), API-Abfragen und dynamischer UI-Generierung basierend auf externen Daten.
+                } @else {
+                  Mastered asynchronous JavaScript (Promises, async/await), API error handling, and dynamic UI rendering based on external live data.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://christina-annemariehalip.developerakademie.net/Pokedex" target="_blank" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>Pokedex</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                HTML, CSS, JavaScript, API
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 2 Wochen } @else { 2 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
+                <img src="skill-icons/api.png" alt="REST API" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/pokedex.png" alt="Pokedex Mockup" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+      @case (3) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein klassisches 2D-Jump-and-Run-Spiel, das auf objektorientierter Programmierung basiert. Hilf Pepe, den Boss El Pollo Loco zu besiegen, indem er Salsa-Flaschen wirft, Hindernissen ausweicht und unterwegs alle Münzen einsammelt.
+                } @else {
+                  A classic 2D platformer built on object-oriented programming. Guide Pepe on his quest to defeat the boss, El Pollo Loco, by throwing salsa bottles, dodging obstacles, and collecting coins along the way.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Fokus auf eine modulare, skalierbare Architektur mittels Klassenvererbung. Hohe Codequalität durch präzise Namensgebung, ausführliche JSDoc-Dokumentation und eine strikte Trennung von Spiellogik und Benutzeroberfläche.
+                } @else {
+                  Designed a modular, scalable architecture using class inheritance. Maintained high code quality with clean naming conventions, detailed JSDoc documentation, and a clear separation between logic and presentation layers.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Vertiefung der Kenntnisse in reinem JavaScript (Vanilla JS) und objektorientierten Prinzipien (OOP). Entwicklung einer eigenen Physik-Engine, komplexer Kollisionsabfragen und flüssiger Animationen ohne Frameworks.
+                } @else {
+                  Strengthened my understanding of Vanilla JavaScript and core OOP principles. Successfully engineered custom collision detection, game physics, and smooth rendering loops without using external frameworks.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://christina-annemariehalip.developerakademie.net/EL%20POLLO%20LOCO/EL%20POLLO%20LOCO/" target="_blank" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina/El-Pollo-Loco" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>El Pollo Loco</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                HTML, CSS, JavaScript
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 3 Wochen } @else { 3 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/el_pollo_loco.png" alt="El Pollo Loco Gameplay" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+      @case (4) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein vom Kanban-System inspiriertes Aufgabenverwaltungs-Tool. Erstellen und organisieren Sie Aufgaben per Drag-and-Drop, weisen Sie Benutzer und Kategorien zu.
+                } @else {
+                  Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ich setze auf modulare Komponenten und eine klare Trennung von Logik und Design. Durch sprechende Namen und saubere Dokumentation bleibt der Code auch pentru andere leicht wartbar und skalierbar.
+                } @else {
+                  I rely on modular components and a clear separation of logic and design. By using descriptive naming and clean documentation, the code remains easily maintainable and scalable for others.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Als Teil eines kleinen Entwicklerteams habe ich die Kernfunktionen programmiert. Die enge Zusammenarbeit hat mir gezeigt, wie Teamwork komplexe technische Herausforderungen effizient bewältigen kann.
+                } @else {
+                  As part of a small development team, I programmed the core features. The close collaboration showed me how teamwork can efficiently overcome complex technical challenges.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="#" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina/Join" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>Join</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                HTML, CSS, JavaScript
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 4 Wochen } @else { 4 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
+                <img src="skill-icons/angular.png" alt="Angular" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/join.png" alt="Join Project Mockup" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  @if (currentLang() === 'DE') {
+    <h2>Kontakt</h2>
+  } @else {
+    <h2>Contact me</h2>
+  }
+
+  <div class="contact-container">
+    <!-- Intro: Text & Details -->
+    <div class="contact-intro">
+      <!-- Left Column: Description -->
+      <div class="contact-text-side">
+        <p class="contact-paragraph">
+          @if (currentLang() === 'DE') {
+            Du kannst mich jederzeit bezüglich Jobangeboten oder spannenden Möglichkeiten als Fullstack-Entwickler kontaktieren. Ich interessiere mich besonders für Projekte in den Bereichen Webentwicklung, skalierbare Anwendungen und moderne Softwarearchitekturen.
+          } @else {
+            Feel free to contact me anytime regarding job offers or exciting opportunities as a Fullstack Developer. I am particularly interested in projects involving web development, scalable applications, and modern software architectures.
+          }
+        </p>
+        <!-- Highlight text -->
+        <p class="contact-sub-highlight">
+          @if (currentLang() === 'DE') { Lass uns zusammenarbeiten! } @else { Let us work together! }
+        </p>
+      </div>
+
+            <!-- Right Column: Details (Phone & Email) -->
+      <div class="contact-details-side">
+        <!-- Phone Row -->
+        <a href="tel:+4915254123593" class="contact-detail-item">
+          <div class="contact-icon-wrapper">
+            <svg class="contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+                    <span class="contact-label">@if (currentLang() === 'DE') { Telefon: } @else { Tel: } <span class="contact-value">0152 541 235 93</span></span>
+        </a>
+
+        <!-- Email Row -->
+        <a href="mailto:annehalip@gmail.com" class="contact-detail-item">
+          <div class="contact-icon-wrapper">
+            <svg class="contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <span class="contact-label">@if (currentLang() === 'DE') { E-Mail: } @else { E-mail: } <span class="contact-value email-value">annehalip@gmail.com</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="contact-form-wrapper">
+      @if (formSubmitted()) {
+        <div class="success-message">
+          <div class="success-icon">✓</div>
+          @if (currentLang() === 'DE') {
+            <p class="success-text">Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.</p>
+          } @else {
+            <p class="success-text">Thank you! Your message has been sent successfully.</p>
+          }
+        </div>
+      } @else {
+        <form #contactForm="ngForm" (ngSubmit)="onSubmitForm(contactForm)" class="contact-form" novalidate>
+          
+                    <div class="form-row-two-col">
+            <!-- Name Input -->
+            <div class="form-group">
+              <input 
+                type="text" 
+                id="name"
+                name="name" 
+                [(ngModel)]="contactName" 
+                #nameInput="ngModel" 
+                required 
+                [placeholder]="currentLang() === 'DE' ? 'Dein Name' : 'Your name'"
+                class="form-control"
+                [class.is-invalid]="nameInput.touched && nameInput.invalid">
+              @if (nameInput.touched && nameInput.invalid) {
+                <span class="error-msg">
+                  @if (currentLang() === 'DE') { Name ist erforderlich } @else { Name is required }
+                </span>
+              }
+            </div>
+
+            <!-- Email Input -->
+            <div class="form-group">
+              <input 
+                type="email" 
+                id="email"
+                name="email" 
+                [(ngModel)]="contactEmail" 
+                #emailInput="ngModel" 
+                required 
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                [placeholder]="currentLang() === 'DE' ? 'Deine E-Mail' : 'Your Email'"
+                class="form-control"
+                [class.is-invalid]="emailInput.touched && emailInput.invalid">
+              @if (emailInput.touched && emailInput.invalid) {
+                <span class="error-msg">
+                  @if (emailInput.errors?.['required']) {
+                    @if (currentLang() === 'DE') { E-Mail ist erforderlich } @else { Email is required }
+                  } @else {
+                    @if (currentLang() === 'DE') { Ungültige E-Mail-Adresse } @else { Invalid email address }
+                  }
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Message Input -->
+          <div class="form-group msg-group">
+            <textarea 
+              id="message"
+              name="message" 
+              [(ngModel)]="contactMessage" 
+              #messageInput="ngModel" 
+              required 
+              [placeholder]="currentLang() === 'DE' ? 'Deine Nachricht' : 'Your message'"
+              class="form-control textarea-control"
+              [class.is-invalid]="messageInput.touched && messageInput.invalid"></textarea>
+            @if (messageInput.touched && messageInput.invalid) {
+              <span class="error-msg">
+                @if (currentLang() === 'DE') { Nachricht ist erforderlich } @else { Message is required }
+              </span>
+            }
+          </div>
+
+          <!-- Bottom Row: Checkbox (Left) and Send Button (Right) -->
+          <div class="form-bottom-row">
+            <!-- Privacy checkbox -->
+            <div class="form-group-checkbox">
+              <label class="custom-checkbox-container" [class.is-invalid]="privacyInput.touched && privacyInput.invalid">
+                <input 
+                  type="checkbox" 
+                  name="privacy" 
+                  [(ngModel)]="contactPrivacy" 
+                  required 
+                  #privacyInput="ngModel">
+                <span class="custom-checkmark"></span>
+                <span class="checkbox-text-content">
+                  @if (currentLang() === 'DE') {
+                    Ich habe die <a href="#" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
+                  } @else {
+                    I've read the <a href="#" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
+                  }
+                </span>
+              </label>
+              @if (privacyInput.touched && privacyInput.invalid) {
+                <span class="error-msg privacy-error">
+                  @if (currentLang() === 'DE') { Bitte akzeptiere die Datenschutzerklärung. } @else { Please accept the privacy policy. }
+                </span>
+              }
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-submit">
+              <button 
+                type="submit" 
+                class="btn-submit">
+                @if (currentLang() === 'DE') { Senden } @else { Send }
+              </button>
+            </div>
+          </div>
+
+        </form>
+      }
+    </div>
+  </div>
+
+    <!-- Scroll Up Button (Capsule design on the right) -->
+  <a (click)="scrollToTop()" class="scroll-up-btn" aria-label="Scroll to Top">
+    <svg class="arrow-icon-up" width="38" height="89" viewBox="0 0 38 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect class="capsule-rect" x="1" y="1" width="36" height="87" rx="18" />
+      <path class="arrow-path-up" d="M19 64V25M19 25L11 33M19 25L27 33" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+        <!-- Left Column: Legal Link & Copyright -->
+    <div class="footer-left">
+                  <a (click)="toggleLegalNotice(true)" class="legal-link" style="cursor: pointer;">
+        @if (currentLang() === 'DE') { Impressum } @else { Legal notice }
+      </a>
+      <p class="copyright">© Annemarie Halip 2026</p>
+    </div>
+
+    <!-- Center Column: Logo -->
+    <div class="footer-logo">
+      <div class="logo-container" (click)="scrollToTop()">
         <div class="logo-icon">
-          <img src="icon/logo-braces.svg" alt="Logo Braces">
+          <img src="icon/logo-braces.svg?v=6" alt="Logo Braces">
         </div>
         <div class="logo-overlay">
-          <img src="icon/logo-overlay-dark.svg" alt="Logo Overlay">
+          <img src="icon/logo-dark.svg?v=6" alt="Logo Overlay">
         </div>
         <div class="logo-text">
-          <img src="icon/logo-text-dark-sub.svg" alt="Logo Text">
+          <img src="icon/logo-text-dark-sub.svg?v=6" alt="Logo Text">
         </div>
       </div>
     </div>
 
-    <!-- Center Links -->
-    <div class="nav-links">
-      @if (currentLang() === 'DE') {
-        <a href="#why-me" class="nav-item">Warum ich</a>
-        <a href="#skills" class="nav-item">Fähigkeiten</a>
-        <a href="#projects" class="nav-item">Projekte</a>
-        <a href="#contact" class="nav-item">Kontakt</a>
-      } @else {
-        <a href="#why-me" class="nav-item">Why me</a>
-        <a href="#skills" class="nav-item">Skills</a>
-        <a href="#projects" class="nav-item">Projects</a>
-        <a href="#contact" class="nav-item">Contact</a>
-      }
+    <!-- Right Column: Social Icons -->
+            <div class="footer-socials">
+          <a href="mailto:annehalip@gmail.com" class="social-link" title="Email" aria-label="Email">
+            <svg class="social-icon mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+              <circle class="bg-circle" cx="50" cy="50" r="45" />
+              <rect class="icon-shape stroke-shape" x="20" y="30" width="60" height="40" rx="4" />
+              <path class="icon-shape stroke-shape" d="M20 32.5l30 20 30-20" />
+            </svg>
+          </a>
+          <a href="https://github.com/Annemarie-Christina" target="_blank" class="social-link" title="GitHub" aria-label="GitHub">
+            <svg class="social-icon github" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+              <circle class="bg-circle" cx="15" cy="15" r="14.25" />
+              <path class="icon-path" fill-rule="evenodd" clip-rule="evenodd" d="M11.25 21.9031C11.25 21.3749 11.67 20.9482 12.19 20.9482C12.71 20.9482 13.13 21.3749 13.13 21.9031C13.13 22.4314 12.71 22.8581 12.19 22.8581C11.67 22.8581 11.25 22.4314 11.25 21.9031ZM20.46 29.4209C20.21 29.492 19.96 29.5428 19.69 29.5428C18.14 29.5428 16.88 28.2628 16.88 26.6881V23.2238C16.88 22.0251 17.64 21.0091 18.69 20.6333C20.7 19.9424 22.51 18.2154 22.51 16.1937V14.2838C22.51 13.3796 22.15 12.5364 21.57 11.8253V9.67152C21.57 8.62513 20.73 8.2594 19.69 8.86895L18.25 9.71216C17.79 9.59025 17.33 9.51913 16.87 9.51913H13.12C12.67 9.51913 12.2 9.59025 11.74 9.71216L10.3 8.86895C9.26 8.2594 8.42 8.62513 8.42 9.67152V11.8253C7.85 12.5466 7.48 13.3898 7.48 14.2838V16.1937C7.48 17.5753 8.33 18.8249 9.51 19.6986C9.75 19.8713 9.92 20.1558 9.92 20.4809C9.92 21.0091 9.5 21.4358 8.98 21.4358C8.72 21.4358 8.48 21.3241 8.31 21.1412C6.73 19.9221 5.61 18.1646 5.61 16.1937V14.2838C5.61 13.1764 5.96 12.1402 6.55 11.2259V8.39147C6.55 6.28852 8.23 5.56722 10.3 6.78632L11.91 7.73112C12.31 7.66001 12.71 7.61937 13.11 7.61937H16.86C17.26 7.61937 17.66 7.66001 18.06 7.73112L19.67 6.78632C21.74 5.56722 23.42 6.28852 23.42 8.39147V11.2259C24 12.1402 24.36 13.1764 24.36 14.2838V16.1937C24.36 19.0281 22.06 21.446 19.35 22.4111C19 22.5533 18.75 22.8987 18.75 23.3051V26.678C18.75 27.2062 19.17 27.6329 19.69 27.6329C19.77 27.6329 19.84 27.6126 19.91 27.5923M10.62 27.7955C10.64 27.7955 10.67 27.8056 10.69 27.8056C11 27.8056 11.25 27.5516 11.25 27.2367C11.25 26.9218 11 26.6678 10.69 26.6678C10.69 26.6678 10.69 26.6678 10.68 26.6678C7.56 26.5865 7.56 22.8683 6.56 22.8683C6.04 22.8683 5.62 22.4416 5.62 21.9133C5.62 21.385 6.04 20.9583 6.56 20.9583H7.03C8.91 20.9583 8.64 24.768 11.25 24.768C12.29 24.768 13.13 25.6214 13.13 26.678V28.3441C13.13 29.2685 12.4 30.0102 11.49 30.0102C11.39 30.0102 11.3 29.9898 11.21 29.9695" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link linkedin" title="LinkedIn" aria-label="LinkedIn">
+            <svg class="social-icon linkedin" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+              <circle class="bg-circle" cx="15" cy="15" r="14.5" />
+              <path class="icon-path" d="M5.7002 22.0996H10.4004V9.59961H5.7002V22.0996ZM20.4961 9.26953C19.4862 9.09782 18.4287 9.21766 17.5166 9.57324C17.0765 9.74483 16.6616 9.97549 16.2998 10.2617V9.59961H11.5996V22.0996H16.2002V15.5C16.2002 14.0464 17.1089 13.3645 17.917 13.3369C18.3306 13.3228 18.7389 13.4749 19.0479 13.8037C19.3562 14.132 19.5996 14.6751 19.5996 15.5V22.0996H24.4004V14.2998C24.4004 12.7745 23.956 11.596 23.2227 10.752C22.4923 9.91147 21.5089 9.44178 20.4961 9.26953ZM8 4.5C7.46001 4.5 6.85724 4.7571 6.40039 5.09961L6.34277 5.14258L6.2998 5.2002C5.96701 5.64397 5.70025 6.14847 5.7002 6.7998C5.7002 7.42887 5.94872 8.03185 6.2998 8.5L6.32129 8.52832L6.34668 8.55371C6.75129 8.9582 7.38364 9.2002 8 9.2002C8.55843 9.2002 9.24162 8.99041 9.58691 8.42871C10.0772 8.01247 10.2998 7.38776 10.2998 6.7998C10.2998 6.14847 10.033 5.64397 9.7002 5.2002L9.67871 5.17188L9.65332 5.14648L9.56738 5.06738C9.35957 4.88892 9.10173 4.7569 8.86035 4.66797C8.58159 4.56528 8.27227 4.5 8 4.5Z" />
+            </svg>
+          </a>
+        </div>
+  </div>
+</footer>
+
+@if (showLegalNotice()) {
+  <div class="modal-overlay">
+    <!-- Top Navigation Bar for Legal Notice Page -->
+    <nav class="navbar sticky-navbar" [class.menu-open]="isMenuOpen()">
+      <div class="nav-content">
+        <div class="nav-container">
+          <!-- Left Logo -->
+          <div class="nav-logo">
+            <div class="logo-container" (click)="toggleLegalNotice(false); scrollToTop(); isMenuOpen.set(false)">
+              <div class="logo-icon">
+                <img src="icon/logo-braces.svg?v=5" alt="Logo Braces">
+              </div>
+              <div class="logo-overlay logo-overlay-dark">
+                <img src="icon/logo-dark.svg?v=6" alt="Logo Overlay">
+              </div>
+              <div class="logo-overlay logo-overlay-light">
+                <img src="icon/logo-overlay.svg?v=5" alt="Logo Overlay">
+              </div>
+              <div class="logo-text logo-text-dark">
+                <img src="icon/logo-text-dark-sub.svg?v=6" alt="Logo Text">
+              </div>
+              <div class="logo-text logo-text-light">
+                <img src="icon/logo-text.svg?v=5" alt="Logo Text">
+              </div>
+            </div>
+          </div>
+
+          <!-- Hamburger Menu Icon for Mobile -->
+          <div class="menu-toggle-container">
+            <button class="menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle Menu">
+              @if (isMenuOpen()) {
+                <img src="icon/close-icon.png" alt="Close Menu" class="menu-icon-img">
+              } @else {
+                <img src="icon/symple menu.png" alt="Menu" class="menu-icon-img default-icon">
+                <img src="icon/menu-icon.png" alt="Menu Hover" class="menu-icon-img hover-icon">
+              }
+            </button>
+          </div>
+
+          <!-- Mobile Menu Dropdown list under .nav-container -->
+          <ul class="mobile-menu-list" [class.open]="isMenuOpen()">
+            <div class="mobile-links">
+              @if (currentLang() === 'DE') {
+                <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false); isMenuOpen.set(false)">Warum ich</a>
+                <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false); isMenuOpen.set(false)">Fähigkeiten</a>
+                <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false); isMenuOpen.set(false)">Projekte</a>
+                <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false); isMenuOpen.set(false)">Kontakt</a>
+              } @else {
+                <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false); isMenuOpen.set(false)">Why me</a>
+                <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false); isMenuOpen.set(false)">Skills</a>
+                <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false); isMenuOpen.set(false)">Projects</a>
+                <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false); isMenuOpen.set(false)">Contact</a>
+              }
+            </div>
+            <div class="mobile-lang">
+              <span class="lang-item" [class.active]="currentLang() === 'DE'" (click)="setLanguage('DE')">DE</span>
+              <span class="lang-item" [class.active]="currentLang() === 'EN'" (click)="setLanguage('EN')">EN</span>
+            </div>
+          </ul>
+        </div>
+
+        <!-- Center Links -->
+        <div class="nav-links">
+          @if (currentLang() === 'DE') {
+            <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false)">Warum ich</a>
+            <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false)">Fähigkeiten</a>
+            <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false)">Projekte</a>
+            <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false)">Kontakt</a>
+          } @else {
+            <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false)">Why me</a>
+            <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false)">Skills</a>
+            <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false)">Projects</a>
+            <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false)">Contact</a>
+          }
+        </div>
+
+        <!-- Right Language Selector -->
+        <div class="lang-selector">
+          <span class="lang-item" [class.active]="currentLang() === 'DE'" (click)="setLanguage('DE')">DE</span>
+          <span class="lang-item" [class.active]="currentLang() === 'EN'" (click)="setLanguage('EN')">EN</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Card -->
+    <div class="modal-card">
+      <div class="modal-scroll-content">
+        <!-- Back Arrow Button -->
+        <button class="legal-back-btn" (click)="toggleLegalNotice(false); scrollToTop()" aria-label="Go Back" title="Back">
+          <svg width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 19L5 12L12 5" stroke="#89BCD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 12H29" stroke="#89BCD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        @if (currentLang() === 'DE') {
+          <h2 class="legal-notice-title">Rechtlicher Hinweis</h2>
+          
+          <div class="legal-notice-section">
+            <h3>Impressum</h3>
+            <div class="imprint-content">
+              <ul>
+                <li>Annemarie Halip</li>
+                <li>Op de Veih 138 B,</li>
+                <li>44869 Bochum</li>
+              </ul>
+              <h4>Board erkunden</h4>
+              <p>E-Mail: <a href="mailto:annehalip@gmail.com">annehalip@gmail.com</a></p>
+            </div>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Akzeptanz der Bedingungen</h3>
+            <p>Durch den Zugriff auf und die Nutzung von <span class="highlight-text">Portfolio</span> (Produkt) erklären Sie sich mit den folgenden Nutzungsbedingungen und allen Richtlinien, Leitfäden oder Änderungen einverstanden, die Ihnen von Zeit zu Zeit vorgelegt werden. Wir, die aufgeführten Studierenden, können die Nutzungsbedingungen von Zeit zu Zeit ohne vorherige Ankündigung aktualisieren oder ändern.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Geltungsbereich und Eigentum am Produkt</h3>
+            <p>Portfolio wurde im Rahmen eines studentischen Gruppenprojekts in einem Webentwicklungs-Bootcamp der Developer Akademie GmbH entwickelt. Es dient ausschließlich Bildungszwecken und ist nicht für eine weitreichende persönliche oder geschäftliche Nutzung bestimmt. Daher können wir keine ständige Verfügbarkeit, Zuverlässigkeit, Genauigkeit oder andere Qualitätsaspekte dieses Produkts garantieren.</p>
+            <p>Das Design des Portfolios ist Eigentum der Developer Akademie GmbH. Die unbefugte Nutzung, Vervielfältigung, Änderung, Verbreitung oder Replikation des Designs ist strengstens untersagt.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Eigentumsrechte</h3>
+            <p>Abgesehen von dem Design, das Eigentum der Developer Akademie GmbH ist, behalten wir, die aufgeführten Studierenden, alle Eigentumsrechte an dem Portfolio, einschließlich aller damit verbundenen urheberrechtlich geschützten Materialien, Marken und anderen geschützten Informationen.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Nutzung des Produkts</h3>
+            <p>Das Portfolio darf nur für rechtmäßige Zwecke in Übereinstimmung mit allen geltenden Gesetzen und Vorschriften verwendet werden. Jede Nutzung des Portfolios für illegale Aktivitäten oder zur Belästigung, Schädigung, Bedrohung oder Einschüchterung einer anderen Person ist strengstens untersagt. Sie sind allein verantwortlich für Ihre Interaktionen mit anderen Nutzern des Portfolios.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Haftungsausschluss und Haftungsbeschränkung</h3>
+            <p>Das Portfolio wird in der vorliegenden Form („wie besehen“) ohne jegliche Gewährleistung, weder ausdrücklich noch implizit, bereitgestellt, einschließlich, aber nicht beschränkt auf die impliziten Gewährleistungen der Marktgängigkeit, Eignung für einen bestimmten Zweck und Nichtverletzung von Rechten Dritter. In keinem Fall haften wir, die aufgeführten Studierenden, oder die Developer Akademie für direkte, indirekte, zufällige, besondere, Folgeschäden oder exemplarische Schäden, einschließlich, aber nicht beschränkt auf Schäden aus entgangenem Gewinn, Firmenwert, Nutzung, Daten oder anderen immateriellen Verlusten, selbst wenn wir auf die Möglichkeit solcher Schäden hingewiesen wurden, die sich aus oder im Zusammenhang mit der Nutzung oder der Leistung des Portfolios ergeben.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Freistellung</h3>
+            <p>Sie erklären sich damit einverstanden, uns, die aufgeführten Studierenden, die Developer Akademie sowie unsere verbundenen Unternehmen, Partner, Führungskräfte, Direktoren, Agenten und Mitarbeiter schadlos zu halten, zu verteidigen und von jeglichen Ansprüchen, Forderungen, Verlusten, Schäden, Kosten oder Haftungen (einschließlich angemessener Anwaltsgebühren) freizustellen, die sich aus Ihrer Nutzung des Portfolios und/oder Ihrem Verstoß gegen dieses Impressum ergeben.</p>
+          </div>
+        } @else {
+          <h2 class="legal-notice-title">Legal Notice</h2>
+          
+          <div class="legal-notice-section">
+            <h3>Imprint</h3>
+            <div class="imprint-content">
+              <ul>
+                <li>Annemarie Halip</li>
+                <li>Op de Veih 138 B,</li>
+                <li>44869 Bochum</li>
+              </ul>
+              <h4>Exploring the board</h4>
+              <p>Email: <a href="mailto:annehalip@gmail.com">annehalip@gmail.com</a></p>
+            </div>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Acceptance of terms</h3>
+            <p>By accessing and using <span class="highlight-text">Portfolio</span> (Product), you acknowledge and agree to the following terms and conditions, and any policies, guidelines, or amendments thereto that may be presented to you from time to time. We, the listed students, may update or change the terms and conditions from time to time without notice.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Scope and ownership of the product</h3>
+            <p>Portfolio has been developed as part of a student group project in a web development bootcamp at the Developer Akademie GmbH. It has an educational purpose and is not intended for extensive personal & business usage. As such, we cannot guarantee consistent availability, reliability, accuracy, or any other aspect of quality regarding this Product.</p>
+            <p>The design of Portfolio is owned by the Developer Akademie GmbH. Unauthorized use, reproduction, modification, distribution, or replication of the design is strictly prohibited.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Proprietary rights</h3>
+            <p>Aside from the design owned by Developer Akademie GmbH, we, the listed students, retain all proprietary rights in Portfolio, including any associated copyrighted material, trademarks, and other proprietary information.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Use of the product</h3>
+            <p>Portfolio is intended to be used for lawful purposes only, in accordance with all applicable laws and regulations. Any use of Portfolio for illegal activities, or to harass, harm, threaten, or intimidate another person, is strictly prohibited. You are solely responsible for your interactions with other users of Portfolio.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Disclaimer of warranties and limitation of liability</h3>
+            <p>Portfolio is provided "as is" without warranty of any kind, whether express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event will we, the listed students, or the Developer Akademie, be liable for any direct, indirect, incidental, special, consequential or exemplary damages, including but not limited to, damages for loss of profits, goodwill, use, data, or other intangible losses, even if we have been advised of the possibility of such damages, arising out of or in connection with the use or performance of Portfolio.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Indemnity</h3>
+            <p>You agree to indemnify, defend and hold harmless us, the listed students, the Developer Akademie, and our affiliates, partners, officers, directors, agents, and employees, from and against any claim, demand, loss, damage, cost, or liability (including reasonable legal fees) arising out of or relating to your use of Portfolio and/or your breach of this Legal Notice.</p>
+          </div>
+        }
+      </div>
     </div>
 
-    <!-- Right Language Selector -->
-    <div class="lang-selector">
-      <span class="lang-item" [class.active]="currentLang() === 'DE'" (click)="setLanguage('DE')">DE</span>
-      <span class="lang-item" [class.active]="currentLang() === 'EN'" (click)="setLanguage('EN')">EN</span>
-    </div>
-  </nav>
-</section>
+    <!-- Footer at the bottom of Legal Notice page -->
+    <footer class="footer">
+      <div class="footer-content">
+        <!-- Left Column: Legal Link & Copyright -->
+        <div class="footer-left">
+          <a (click)="toggleLegalNotice(false); scrollToTop()" class="legal-link" style="pointer-events: none; text-decoration: none; cursor: default;">
+            @if (currentLang() === 'DE') { Impressum } @else { Legal notice }
+          </a>
+          <p class="copyright">© Annemarie Halip 2026</p>
+        </div>
+
+        <!-- Center Column: Logo -->
+        <div class="footer-logo">
+          <div class="logo-container" (click)="toggleLegalNotice(false); scrollToTop()">
+            <div class="logo-icon">
+              <img src="icon/logo-braces.svg?v=6" alt="Logo Braces">
+            </div>
+            <div class="logo-overlay">
+              <img src="icon/logo-dark.svg?v=6" alt="Logo Overlay">
+            </div>
+            <div class="logo-text">
+              <img src="icon/logo-text-dark-sub.svg?v=6" alt="Logo Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Social Icons -->
+        <div class="footer-socials">
+          <a href="https://github.com/Annemarie-Christina" target="_blank" class="social-link" title="GitHub" aria-label="GitHub">
+            <svg class="social-icon github" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+              <circle class="bg-circle" cx="15" cy="15" r="14.25" />
+              <path class="icon-path" fill-rule="evenodd" clip-rule="evenodd" d="M11.25 21.9031C11.25 21.3749 11.67 20.9482 12.19 20.9482C12.71 20.9482 13.13 21.3749 13.13 21.9031C13.13 22.4314 12.71 22.8581 12.19 22.8581C11.67 22.8581 11.25 22.4314 11.25 21.9031ZM20.46 29.4209C20.21 29.492 19.96 29.5428 19.69 29.5428C18.14 29.5428 16.88 28.2628 16.88 26.6881V23.2238C16.88 22.0251 17.64 21.0091 18.69 20.6333C20.7 19.9424 22.51 18.2154 22.51 16.1937V14.2838C22.51 13.3796 22.15 12.5364 21.57 11.8253V9.67152C21.57 8.62513 20.73 8.2594 19.69 8.86895L18.25 9.71216C17.79 9.59025 17.33 9.51913 16.87 9.51913H13.12C12.67 9.51913 12.2 9.59025 11.74 9.71216L10.3 8.86895C9.26 8.2594 8.42 8.62513 8.42 9.67152V11.8253C7.85 12.5466 7.48 13.3898 7.48 14.2838V16.1937C7.48 17.5753 8.33 18.8249 9.51 19.6986C9.75 19.8713 9.92 20.1558 9.92 20.4809C9.92 21.0091 9.5 21.4358 8.98 21.4358C8.72 21.4358 8.48 21.3241 8.31 21.1412C6.73 19.9221 5.61 18.1646 5.61 16.1937V14.2838C5.61 13.1764 5.96 12.1402 6.55 11.2259V8.39147C6.55 6.28852 8.23 5.56722 10.3 6.78632L11.91 7.73112C12.31 7.66001 12.71 7.61937 13.11 7.61937H16.86C17.26 7.61937 17.66 7.66001 18.06 7.73112L19.67 6.78632C21.74 5.56722 23.42 6.28852 23.42 8.39147V11.2259C24 12.1402 24.36 13.1764 24.36 14.2838V16.1937C24.36 19.0281 22.06 21.446 19.35 22.4111C19 22.5533 18.75 22.8987 18.75 23.3051V26.678C18.75 27.2062 19.17 27.6329 19.69 27.6329C19.77 27.6329 19.84 27.6126 19.91 27.5923M10.62 27.7955C10.64 27.7955 10.67 27.8056 10.69 27.8056C11 27.8056 11.25 27.5516 11.25 27.2367C11.25 26.9218 11 26.6678 10.69 26.6678C10.69 26.6678 10.69 26.6678 10.68 26.6678C7.56 26.5865 7.56 22.8683 6.56 22.8683C6.04 22.8683 5.62 22.4416 5.62 21.9133C5.62 21.385 6.04 20.9583 6.56 20.9583H7.03C8.91 20.9583 8.64 24.768 11.25 24.768C12.29 24.768 13.13 25.6214 13.13 26.678V28.3441C13.13 29.2685 12.4 30.0102 11.49 30.0102C11.39 30.0102 11.3 29.9898 11.21 29.9695" />
+            </svg>
+          </a>
+          <a href="mailto:annehalip@gmail.com" class="social-link" title="Email" aria-label="Email">
+            <svg class="social-icon mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+              <circle class="bg-circle" cx="50" cy="50" r="45" />
+              <rect class="icon-shape stroke-shape" x="20" y="30" width="60" height="40" rx="4" />
+              <path class="icon-shape stroke-shape" d="M20 32.5l30 20 30-20" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link linkedin" title="LinkedIn" aria-label="LinkedIn">
+            <svg class="social-icon linkedin" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+              <circle class="bg-circle" cx="15" cy="15" r="14.5" />
+              <path class="icon-path" d="M5.7002 22.0996H10.4004V9.59961H5.7002V22.0996ZM20.4961 9.26953C19.4862 9.09782 18.4287 9.21766 17.5166 9.57324C17.0765 9.74483 16.6616 9.97549 16.2998 10.2617V9.59961H11.5996V22.0996H16.2002V15.5C16.2002 14.0464 17.1089 13.3645 17.917 13.3369C18.3306 13.3228 18.7389 13.4749 19.0479 13.8037C19.3562 14.132 19.5996 14.6751 19.5996 15.5V22.0996H24.4004V14.2998C24.4004 12.7745 23.956 11.596 23.2227 10.752C22.4923 9.91147 21.5089 9.44178 20.4961 9.26953ZM8 4.5C7.46001 4.5 6.85724 4.7571 6.40039 5.09961L6.34277 5.14258L6.2998 5.2002C5.96701 5.64397 5.70025 6.14847 5.7002 6.7998C5.7002 7.42887 5.94872 8.03185 6.2998 8.5L6.32129 8.52832L6.34668 8.55371C6.75129 8.9582 7.38364 9.2002 8 9.2002C8.55843 9.2002 9.24162 8.99041 9.58691 8.42871C10.0772 8.01247 10.2998 7.38776 10.2998 6.7998C10.2998 6.14847 10.033 5.64397 9.7002 5.2002L9.67871 5.17188L9.65332 5.14648L9.56738 5.06738C9.35957 4.88892 9.10173 4.7569 8.86035 4.66797C8.58159 4.56528 8.27227 4.5 8 4.5Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+}
