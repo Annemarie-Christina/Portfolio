@@ -32,7 +32,7 @@
 
       <!-- Bottom Scroll Down Block -->
       <div class="scroll-box">
-        <a href="#why-me" class="arrow-btn" aria-label="Scroll Down">
+        <a href="#why-me" (click)="scrollToSection('why-me', $event)" class="arrow-btn" aria-label="Scroll Down">
           <svg class="arrow-icon" width="38" height="89" viewBox="0 0 38 89" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect class="capsule-rect" x="1" y="1" width="36" height="87" rx="18" />
             <path class="arrow-path" d="M19 25V64M19 64L11 56M19 64L27 56" stroke-linecap="round" stroke-linejoin="round" />
@@ -106,15 +106,15 @@
         <ul class="mobile-menu-list" [class.open]="isMenuOpen()">
           <div class="mobile-links">
             @if (currentLang() === 'DE') {
-              <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); isMenuOpen.set(false)">Warum ich</a>
-              <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); isMenuOpen.set(false)">Fähigkeiten</a>
-              <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); isMenuOpen.set(false)">Projekte</a>
-              <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); isMenuOpen.set(false)">Kontakt</a>
+              <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Warum ich</a>
+              <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Fähigkeiten</a>
+              <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projekte</a>
+              <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Kontakt</a>
             } @else {
-              <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); isMenuOpen.set(false)">Why me</a>
-              <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); isMenuOpen.set(false)">Skills</a>
-              <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); isMenuOpen.set(false)">Projects</a>
-              <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); isMenuOpen.set(false)">Contact</a>
+              <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Why me</a>
+              <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Skills</a>
+              <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projects</a>
+              <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Contact</a>
             }
           </div>
           <div class="mobile-lang">
@@ -127,15 +127,15 @@
       <!-- Center Links -->
       <div class="nav-links">
         @if (currentLang() === 'DE') {
-          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="activeSection.set('why-me')">Warum ich</a>
-          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="activeSection.set('skills')">Fähigkeiten</a>
-          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="activeSection.set('projects')">Projekte</a>
-          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="activeSection.set('contact')">Kontakt</a>
+          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="scrollToSection('why-me', $event)">Warum ich</a>
+          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="scrollToSection('skills', $event)">Fähigkeiten</a>
+          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="scrollToSection('projects', $event)">Projekte</a>
+          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="scrollToSection('contact', $event)">Kontakt</a>
         } @else {
-          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="activeSection.set('why-me')">Why me</a>
-          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="activeSection.set('skills')">Skills</a>
-          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="activeSection.set('projects')">Projects</a>
-          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="activeSection.set('contact')">Contact</a>
+          <a href="#why-me" class="nav-item" [class.active]="activeSection() === 'why-me'" (click)="scrollToSection('why-me', $event)">Why me</a>
+          <a href="#skills" class="nav-item" [class.active]="activeSection() === 'skills'" (click)="scrollToSection('skills', $event)">Skills</a>
+          <a href="#projects" class="nav-item" [class.active]="activeSection() === 'projects'" (click)="scrollToSection('projects', $event)">Projects</a>
+          <a href="#contact" class="nav-item" [class.active]="activeSection() === 'contact'" (click)="scrollToSection('contact', $event)">Contact</a>
         }
       </div>
 
@@ -175,18 +175,23 @@
             </div>
           }
         </div>
-        <p class="location-text">
-          <span class="highlight">{{ locationText().substring(0, getHighlightLength()) }}</span>{{ locationText().substring(getHighlightLength()) }}<span class="cursor">|</span>
-        </p>
+        <div class="location-text-wrapper">
+          <p class="location-text location-text-ghost" aria-hidden="true">
+            <span class="highlight">{{ getLongestStateText().substring(0, getLongestHighlightLength()) }}</span>{{ getLongestStateText().substring(getLongestHighlightLength()) }}<span class="cursor">|</span>
+          </p>
+          <p class="location-text location-text-animated">
+            <span class="highlight">{{ locationText().substring(0, getHighlightLength()) }}</span>{{ locationText().substring(getHighlightLength()) }}<span class="cursor">|</span>
+          </p>
+        </div>
       </div>
     </div>
 
     <div class="why-me-right">
       <p class="description">
         @if (currentLang() === 'DE') {
-          Warum begeistert dich das Programmieren? Du kannst einige wichtige Eigenschaften nennen wie: analytisches Denken, Kreativität, Ausdauer und Teamfähigkeit. Eine lösungsorientierte Denkweise ist immer von Vorteil.
+          Programmieren macht mir Spaß, weil ich gerne neue Lösungen entwickle und Probleme kreativ löse. Dabei kann ich ständig Neues lernen und mich weiterentwickeln.
         } @else {
-          Why are you passionate about coding? You can include some key traits like: analytical thinking, creativity, persistence and collaboration. A problem-solving mindset is always nice to have.
+          I enjoy programming because I like developing new solutions and solving problems creatively. It allows me to constantly learn new things and develop myself further.
         }
       </p>
     </div>
@@ -257,14 +262,6 @@
         </p>
 
         <div class="learning-row">
-          <p class="learning-desc">
-            @if (currentLang() === 'DE') {
-              Zeige, dass du motiviert bist, deine Fähigkeiten kontinuierlich zu verbessern, innovative Lösungen zu implementieren und über neue Technologien auf dem Laufenden zu bleiben.
-            } @else {
-              Show that you are motivated to continually improve your skills, implement innovative solutions and stay abreast of new technologies.
-            }
-          </p>
-
           <div class="learning-ellipse-learn">
             <div class="learning-grid">
               <!-- Angular -->
@@ -276,16 +273,24 @@
               <!-- TS -->
               <div class="learning-item">
                 <img src="skill-icons/typescript.png" alt="TypeScript Logo" class="learning-icon-img ts-learn-icon">
-                <span class="learning-name">TS</span>
+                <span class="learning-name">TypeScript</span>
               </div>
             </div>
           </div>
+
+          <p class="learning-desc">
+            @if (currentLang() === 'DE') {
+              Ob tiefe Backend-Logik oder interaktives Frontend – ich lerne ständig dazu, um innovative Lösungen mit den richtigen Technologien umzusetzen.
+            } @else {
+              Whether deep backend logic or interactive frontend - I am constantly learning to implement innovative solutions with the right technologies.
+            }
+          </p>
         </div>
       </div>
     </div>
   </div>
 
-  <a href="#contact" class="talk-btn">
+  <a href="#contact" (click)="scrollToSection('contact', $event)" class="talk-btn">
     @if (currentLang() === 'DE') {
       Kontaktieren
     } @else {
@@ -771,6 +776,9 @@
                     <div class="form-row-two-col">
             <!-- Name Input -->
             <div class="form-group">
+              <label for="name" class="form-label">
+                @if (currentLang() === 'DE') { Dein Name } @else { Your name }
+              </label>
               <input 
                 type="text" 
                 id="name"
@@ -790,6 +798,9 @@
 
             <!-- Email Input -->
             <div class="form-group">
+              <label for="email" class="form-label">
+                @if (currentLang() === 'DE') { Deine E-Mail } @else { Your Email }
+              </label>
               <input 
                 type="email" 
                 id="email"
@@ -815,6 +826,9 @@
 
           <!-- Message Input -->
           <div class="form-group msg-group">
+            <label for="message" class="form-label">
+              @if (currentLang() === 'DE') { Deine Nachricht } @else { Your Message }
+            </label>
             <textarea 
               id="message"
               name="message" 
@@ -845,9 +859,9 @@
                 <span class="custom-checkmark"></span>
                 <span class="checkbox-text-content">
                   @if (currentLang() === 'DE') {
-                    Ich habe die <a href="#" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
+                    Ich habe die <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
                   } @else {
-                    I've read the <a href="#" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
+                    I've read the <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
                   }
                 </span>
               </label>
@@ -874,7 +888,7 @@
   </div>
 
     <!-- Scroll Up Button (Capsule design on the right) -->
-  <a (click)="scrollToTop()" class="scroll-up-btn" aria-label="Scroll to Top">
+  <a (click)="scrollToTop($event)" class="scroll-up-btn" aria-label="Scroll to Top">
     <svg class="arrow-icon-up" width="38" height="89" viewBox="0 0 38 89" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect class="capsule-rect" x="1" y="1" width="36" height="87" rx="18" />
       <path class="arrow-path-up" d="M19 64V25M19 25L11 33M19 25L27 33" stroke-linecap="round" stroke-linejoin="round" />
@@ -894,7 +908,7 @@
 
     <!-- Center Column: Logo -->
     <div class="footer-logo">
-      <div class="logo-container" (click)="scrollToTop()">
+      <div class="logo-container" (click)="scrollToTop($event)">
         <div class="logo-icon">
           <img src="icon/logo-braces.svg?v=6" alt="Logo Braces">
         </div>
@@ -933,14 +947,14 @@
 </footer>
 
 @if (showLegalNotice()) {
-  <div class="modal-overlay">
+  <div class="modal-overlay" data-lenis-prevent>
     <!-- Top Navigation Bar for Legal Notice Page -->
     <nav class="navbar sticky-navbar" [class.menu-open]="isMenuOpen()">
       <div class="nav-content">
         <div class="nav-container">
           <!-- Left Logo -->
           <div class="nav-logo">
-            <div class="logo-container" (click)="toggleLegalNotice(false); scrollToTop(); isMenuOpen.set(false)">
+            <div class="logo-container" (click)="scrollToTop($event)">
               <div class="logo-icon">
                 <img src="icon/logo-braces.svg?v=5" alt="Logo Braces">
               </div>
@@ -975,15 +989,15 @@
           <ul class="mobile-menu-list" [class.open]="isMenuOpen()">
             <div class="mobile-links">
               @if (currentLang() === 'DE') {
-                <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false); isMenuOpen.set(false)">Warum ich</a>
-                <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false); isMenuOpen.set(false)">Fähigkeiten</a>
-                <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false); isMenuOpen.set(false)">Projekte</a>
-                <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false); isMenuOpen.set(false)">Kontakt</a>
+                <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Warum ich</a>
+                <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Fähigkeiten</a>
+                <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projekte</a>
+                <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Kontakt</a>
               } @else {
-                <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false); isMenuOpen.set(false)">Why me</a>
-                <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false); isMenuOpen.set(false)">Skills</a>
-                <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false); isMenuOpen.set(false)">Projects</a>
-                <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false); isMenuOpen.set(false)">Contact</a>
+                <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Why me</a>
+                <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Skills</a>
+                <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projects</a>
+                <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Contact</a>
               }
             </div>
             <div class="mobile-lang">
@@ -996,15 +1010,15 @@
         <!-- Center Links -->
         <div class="nav-links">
           @if (currentLang() === 'DE') {
-            <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false)">Warum ich</a>
-            <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false)">Fähigkeiten</a>
-            <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false)">Projekte</a>
-            <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false)">Kontakt</a>
+            <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Warum ich</a>
+            <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Fähigkeiten</a>
+            <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projekte</a>
+            <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Kontakt</a>
           } @else {
-            <a href="#why-me" class="nav-item" (click)="activeSection.set('why-me'); toggleLegalNotice(false)">Why me</a>
-            <a href="#skills" class="nav-item" (click)="activeSection.set('skills'); toggleLegalNotice(false)">Skills</a>
-            <a href="#projects" class="nav-item" (click)="activeSection.set('projects'); toggleLegalNotice(false)">Projects</a>
-            <a href="#contact" class="nav-item" (click)="activeSection.set('contact'); toggleLegalNotice(false)">Contact</a>
+            <a href="#why-me" class="nav-item" (click)="scrollToSection('why-me', $event)">Why me</a>
+            <a href="#skills" class="nav-item" (click)="scrollToSection('skills', $event)">Skills</a>
+            <a href="#projects" class="nav-item" (click)="scrollToSection('projects', $event)">Projects</a>
+            <a href="#contact" class="nav-item" (click)="scrollToSection('contact', $event)">Contact</a>
           }
         </div>
 
@@ -1020,7 +1034,7 @@
     <div class="modal-card">
       <div class="modal-scroll-content">
         <!-- Back Arrow Button -->
-        <button class="legal-back-btn" (click)="toggleLegalNotice(false); scrollToTop()" aria-label="Go Back" title="Back">
+        <button class="legal-back-btn" (click)="scrollToTop($event)" aria-label="Go Back" title="Back">
           <svg width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 19L5 12L12 5" stroke="#89BCD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M5 12H29" stroke="#89BCD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1136,7 +1150,7 @@
 
         <!-- Center Column: Logo -->
         <div class="footer-logo">
-          <div class="logo-container" (click)="toggleLegalNotice(false); scrollToTop()">
+          <div class="logo-container" (click)="scrollToTop($event)">
             <div class="logo-icon">
               <img src="icon/logo-braces.svg?v=6" alt="Logo Braces">
             </div>

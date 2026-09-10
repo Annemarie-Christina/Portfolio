@@ -136,9 +136,9 @@
     <div class="why-me-right">
       <p class="description">
         @if (currentLang() === 'DE') {
-          Warum begeistert dich das Programmieren? Du kannst einige wichtige Eigenschaften nennen wie: analytisches Denken, Kreativität, Ausdauer und Teamfähigkeit. Eine lösungsorientierte Denkweise ist immer von Vorteil.
+          Programmieren macht mir Spaß, weil ich gerne neue Lösungen entwickle und Probleme kreativ löse. Dabei kann ich ständig Neues lernen und mich weiterentwickeln.
         } @else {
-          Why are you passionate about coding? You can include some key traits like: analytical thinking, creativity, persistence and collaboration. A problem-solving mindset is always nice to have.
+          I enjoy programming because I like developing new solutions and solving problems creatively. It allows me to constantly learn new things and develop myself further.
         }
       </p>
       <a href="#contact" class="talk-btn">
@@ -245,9 +245,9 @@
 
         <p class="learning-desc">
           @if (currentLang() === 'DE') {
-            Zeige, dass du motiviert bist, deine Fähigkeiten kontinuierlich zu verbessern, innovative Lösungen zu implementieren und über neue Technologien auf dem Laufenden zu bleiben.
+            Ob tiefe Backend-Logik oder interaktives Frontend – ich lerne ständig dazu, um innovative Lösungen mit den richtigen Technologien umzusetzen.
           } @else {
-            Show that you are motivated to continually improve your skills, implement innovative solutions and stay abreast of new technologies.
+            Whether deep backend logic or interactive frontend - I am constantly learning to implement innovative solutions with the right technologies.
           }
         </p>
       </div>
@@ -748,9 +748,9 @@
                 <span class="custom-checkmark"></span>
                 <span class="checkbox-text-content">
                   @if (currentLang() === 'DE') {
-                    Ich habe die <a href="#" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
+                    Ich habe die <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
                   } @else {
-                    I've read the <a href="#" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
+                    I've read the <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
                   }
                 </span>
               </label>

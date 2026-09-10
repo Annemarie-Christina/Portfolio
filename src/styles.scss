@@ -2,14 +2,24 @@
 @use './app/styles/abstracts/fonts';
 @use './app/styles/base/typography';
 
+@use 'lenis/dist/lenis.css';
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
 }
 
 html, body {
-  height: 100%;
-  overflow-x: hidden;
   min-width: 320px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 *, *:before, *:after {

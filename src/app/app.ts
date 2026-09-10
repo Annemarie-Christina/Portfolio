@@ -1,5 +1,6 @@
-import { Component, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { SmoothScrollService } from './shared/services/smooth-scroll.service';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,7 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
 })
 export class App implements OnInit, OnDestroy {
+  protected readonly smoothScrollService = inject(SmoothScrollService);
   protected readonly title = signal('portfolio-app');
   protected readonly isClicked = signal(false);
   protected readonly currentLang = signal<'EN' | 'DE'>('EN');
@@ -20,10 +22,12 @@ export class App implements OnInit, OnDestroy {
   private animTimeoutId: any;
 
   ngOnInit() {
+    this.smoothScrollService.init();
     this.startTypewriterAnimation();
   }
 
   ngOnDestroy() {
+    this.smoothScrollService.destroy();
     if (this.animTimeoutId) {
       clearTimeout(this.animTimeoutId);
     }
@@ -68,6 +72,7 @@ export class App implements OnInit, OnDestroy {
           } else {
             state = 'location';
           }
+          this.activeState.set(state);
           this.animTimeoutId = setTimeout(runTypewriter, 500); // Wait 500ms before typing next
         } else {
           this.animTimeoutId = setTimeout(runTypewriter, 40); // Erase speed
@@ -98,6 +103,28 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  protected getFullStateText(): string {
+    const isDe = this.currentLang() === 'DE';
+    const state = this.activeState();
+    if (state === 'location') {
+      return isDe ? 'Ich wohne in Bochum...' : 'I am located in Bochum...';
+    } else if (state === 'remote') {
+      return isDe ? 'Ich bin offen für Remote...' : 'I am open to work remote...';
+    } else {
+      return isDe ? 'Ich bin umzugsbereit...' : 'I am open to relocate...';
+    }
+  }
+
+  protected getLongestStateText(): string {
+    return this.currentLang() === 'DE'
+      ? 'Ich bin offen für Remote...'
+      : 'I am open to work remote...';
+  }
+
+  protected getLongestHighlightLength(): number {
+    return this.currentLang() === 'DE' ? 7 : 4;
+  }
+
 
   // Contact Form model fields
   protected contactName = '';
@@ -109,7 +136,7 @@ export class App implements OnInit, OnDestroy {
   toggleMobileMenu() {
     this.isMenuOpen.update(val => !val);
     if (this.isMenuOpen()) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.smoothScrollService.scrollTo(0);
     }
   }
 
@@ -121,8 +148,10 @@ export class App implements OnInit, OnDestroy {
     this.showLegalNotice.set(show);
     if (show) {
       document.body.style.overflow = 'hidden';
+      this.smoothScrollService.stop();
     } else {
       document.body.style.overflow = '';
+      this.smoothScrollService.start();
     }
   }
 
@@ -134,8 +163,33 @@ export class App implements OnInit, OnDestroy {
     this.activeProject.set(id);
   }
 
-  scrollToTop() {
-    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+  scrollToSection(sectionId: string, event?: Event) {
+    if (event) {
+      event.preventDefault();
+    }
+    if (this.showLegalNotice()) {
+      this.toggleLegalNotice(false);
+    }
+    if (this.isMenuOpen()) {
+      this.isMenuOpen.set(false);
+    }
+    const cleanId = sectionId.startsWith('#') ? sectionId : `#${sectionId}`;
+    const sectionName = cleanId.replace('#', '');
+    this.activeSection.set(sectionName);
+    this.smoothScrollService.scrollTo(cleanId);
+  }
+
+  scrollToTop(event?: Event) {
+    if (event) {
+      event.preventDefault();
+    }
+    if (this.showLegalNotice()) {
+      this.toggleLegalNotice(false);
+    }
+    if (this.isMenuOpen()) {
+      this.isMenuOpen.set(false);
+    }
+    this.smoothScrollService.scrollTo(0);
   }
 
   onSubmitForm(form: any) {
