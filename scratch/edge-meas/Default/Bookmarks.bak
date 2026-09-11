@@ -1,0 +1,182 @@
+{
+   "checksum": "3ae74f79b1a4003349b0938ae7783fb8",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13433508350016850",
+            "date_last_used": "0",
+            "guid": "5f6e95b2-a0c4-49c1-b9c6-6d7a5fa6fd24",
+            "id": "24",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508350016698",
+            "date_last_used": "0",
+            "guid": "2b84f65f-07be-4a8d-907e-7921786d5d2a",
+            "id": "23",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508350016320",
+            "date_last_used": "0",
+            "guid": "dfea2602-213c-4146-b366-74b49d9ff6f9",
+            "id": "22",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://consroute.mcafee.com/app?csrc=browserfavaffid=714clicksrc=browserfav",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508310674255",
+            "date_last_used": "0",
+            "guid": "de15890c-3cb9-4328-bc10-7445bbfdd860",
+            "id": "19",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508310674108",
+            "date_last_used": "0",
+            "guid": "97791fa6-ddc9-4110-ab7c-1ab91773815c",
+            "id": "18",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508310673736",
+            "date_last_used": "0",
+            "guid": "e3c7aa93-2e71-4571-bba6-0bafa05a4f60",
+            "id": "17",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://consroute.mcafee.com/app?csrc=browserfavaffid=714clicksrc=browserfav",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508223847292",
+            "date_last_used": "0",
+            "guid": "6be6b73f-508a-40d5-b512-8dd066557592",
+            "id": "14",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508223847145",
+            "date_last_used": "0",
+            "guid": "28be3b7d-9e2b-46a5-ada0-0e9811197124",
+            "id": "13",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508223846763",
+            "date_last_used": "0",
+            "guid": "5db48c7f-d4c9-47f0-84bd-48e758ca5722",
+            "id": "12",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://consroute.mcafee.com/app?csrc=browserfavaffid=714clicksrc=browserfav",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508195244330",
+            "date_last_used": "0",
+            "guid": "6a3e36d6-cfb2-4b4e-9ddf-916d033e2f29",
+            "id": "9",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508195244179",
+            "date_last_used": "0",
+            "guid": "7f9b3134-5f86-49f3-b52d-f2c35c4d6b0a",
+            "id": "8",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13433508195243718",
+            "date_last_used": "0",
+            "guid": "a36854bf-55c9-4ad4-adaf-20a0cbe48ace",
+            "id": "7",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://consroute.mcafee.com/app?csrc=browserfavaffid=714clicksrc=browserfav",
+            "visit_count": 0
+         } ],
+         "date_added": "13433508194958672",
+         "date_last_used": "0",
+         "date_modified": "13433508350016850",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Favoritenleiste",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [  ],
+         "date_added": "13433508194958672",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Weitere Favoriten",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13433508194958672",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Mobile Favoriten",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "workspaces_v2": {
+         "children": [  ],
+         "date_added": "13433508194958672",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "75aa6670-344f-549d-b742-660f029506ab",
+         "id": "5",
+         "name": "Arbeitsbereiche",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "version": 1
+}

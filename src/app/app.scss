@@ -111,12 +111,12 @@
       }
 
       &::before {
-        background-image: url('/icons/ellipse35.png');
+        background-image: url('../../public/icons/ellipse35.png');
         opacity: 1;
       }
 
       &::after {
-        background-image: url('/icons/shape1.png');
+        background-image: url('../../public/icons/shape1.png');
         opacity: 0;
       }
 
@@ -455,7 +455,7 @@
 
           &.active {
             color: #ffffff;
-            background-image: url('/icons/ellipsetext.png');
+            background-image: url('../../public/icons/ellipsetext.png');
             background-repeat: no-repeat;
             background-position: center;
             background-size: 100% 100%;
@@ -494,7 +494,7 @@
           &.active {
             opacity: 1;
             color: #ffffff;
-            background-image: url('/icons/ellipse.txt.png');
+            background-image: url('../../public/icons/ellipse.txt.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-position: center;
@@ -759,12 +759,12 @@
         }
 
         &::before {
-          background-image: url('/icons/ellipse35.png');
+          background-image: url('../../public/icons/ellipse35.png');
           opacity: 1;
         }
 
         &::after {
-          background-image: url('/icons/shape1.png');
+          background-image: url('../../public/icons/shape1.png');
           opacity: 0;
         }
 
@@ -961,7 +961,7 @@
 
             &.active {
               color: #ffffff;
-              background-image: url('/icons/ellipsetext.png');
+              background-image: url('../../public/icons/ellipsetext.png');
               background-repeat: no-repeat;
               background-position: center;
               background-size: 100% 100%;
@@ -1000,7 +1000,7 @@
             &.active {
               opacity: 1;
               color: #ffffff;
-              background-image: url('/icons/ellipse.txt.png');
+              background-image: url('../../public/icons/ellipse.txt.png');
               background-size: 100% 100%;
               background-repeat: no-repeat;
               background-position: center;
@@ -1018,15 +1018,16 @@
 @media (max-width: 960px) {
   .hero {
     flex-direction: column;
-    min-height: 100vh;
+    min-height: auto;
     height: auto;
     padding-top: 80px;
+    padding-bottom: 0;
 
     .hero-content {
       display: flex;
       flex-direction: column;
       width: 100%;
-      flex: 1;
+      flex: none;
     }
 
     &_left {
@@ -1034,6 +1035,7 @@
       width: 100%;
       min-width: 320px;
       height: auto;
+      flex: none;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1052,12 +1054,13 @@
         flex: none;
         flex-shrink: 0;
         top: auto;
+        bottom: auto;
         left: -12px;
         overflow: visible;
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-top: 110px;
+        margin-top: 6px;
 
         &::before, &::after {
           width: 295px;
@@ -1076,12 +1079,12 @@
         }
 
         &::before {
-          background-image: url('/icons/ellipse35.png');
+          background-image: url('../../public/icons/ellipse35.png');
           opacity: 1;
         }
 
         &::after {
-          background-image: url('/icons/shape1.png');
+          background-image: url('../../public/icons/shape1.png');
           opacity: 0;
         }
 
@@ -1136,7 +1139,7 @@
       flex: none;
       min-height: auto;
       padding: 0 1.5rem 0 1.5rem;
-      margin-top: -15px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1155,6 +1158,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 0 !important;
 
         .name {
           width: auto;
@@ -1164,8 +1168,9 @@
           justify-content: center;
           text-align: center;
           font-size: 2.2rem !important;
+          line-height: normal !important;
           white-space: nowrap;
-          margin-bottom: 10px !important;
+          margin-bottom: 16px !important;
           color: #ffffff;
         }
 
@@ -1186,7 +1191,7 @@
       }
 
       .scroll-box {
-        margin: 0.2rem auto 1.5rem auto;
+        margin: 0.2rem auto 0 auto;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1324,7 +1329,7 @@
             transform: translate(-50%);
             width: 295px;
             height: 315px;
-            background-image: url('/icons/ellipse35.png');
+            background-image: url('../../public/icons/ellipse35.png');
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -1412,7 +1417,7 @@
                 &.active {
                   opacity: 1;
                   color: #ffffff;
-                  background-image: url('/icons/ellipse.txt.png');
+                  background-image: url('../../public/icons/ellipse.txt.png');
                   background-size: 100% 100%;
                   background-repeat: no-repeat;
                   background-position: center;
@@ -1786,16 +1791,18 @@
     }
 
     .why-me-right {
+      flex: none;
+      height: auto;
       width: 100%;
       max-width: none;
       min-height: auto;
       align-items: stretch;
       margin-left: 0;
 
-            .description {
+      .description {
         text-align: center;
+        margin-bottom: 0;
       }
-
     }
   }
 }
@@ -1912,12 +1919,12 @@
       }
 
       &::before {
-        background-image: url('/icons/ellipse1.png');
+        background-image: url('../../public/icons/ellipse1.png');
         opacity: 1;
       }
 
       &::after {
-        background-image: url('/icons/ellipse2.png');
+        background-image: url('../../public/icons/ellipse2.png');
         opacity: 0;
       }
 
@@ -2154,7 +2161,7 @@
             min-height: 96px !important;
             max-width: 112px !important;
             max-height: 96px !important;
-            background-image: url('/icons/ellipse.learn.png');
+            background-image: url('../../public/icons/ellipse.learn.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-position: center;
@@ -2441,7 +2448,7 @@
         .bullet {
           width: 24px;
           height: 24px;
-          background-image: url('/icons/ellipse 8.png');
+          background-image: url('../../public/icons/ellipse 8.png');
           background-size: contain;
           background-repeat: no-repeat;
           background-position: center;
@@ -3017,7 +3024,7 @@
             .custom-checkmark {
               width: 24px;
               height: 24px;
-              background-image: url('/icons/check box.png');
+              background-image: url('../../public/icons/check box.png');
               background-size: contain;
               background-repeat: no-repeat;
               background-position: center;
@@ -3041,7 +3048,7 @@
             }
 
             input:checked ~ .custom-checkmark {
-              background-image: url('/icons/ellipse 8.png');
+              background-image: url('../../public/icons/ellipse 8.png');
               background-color: transparent;
               background-clip: border-box;
               background-origin: padding-box;
@@ -3823,7 +3830,7 @@
 
           &.active {
             color: #ffffff;
-            background-image: url('/icons/ellipsetext.png');
+            background-image: url('../../public/icons/ellipsetext.png');
             background-repeat: no-repeat;
             background-position: center;
             background-size: 100% 100%;
@@ -3858,7 +3865,7 @@
           &.active {
             opacity: 1;
             color: #ffffff;
-            background-image: url('/icons/ellipse.txt.png');
+            background-image: url('../../public/icons/ellipse.txt.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-position: center;
@@ -4157,7 +4164,7 @@
             transform: translate(-50%);
             width: 295px;
             height: 315px;
-            background-image: url('/icons/ellipse35.png');
+            background-image: url('../../public/icons/ellipse35.png');
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -4245,7 +4252,7 @@
                 &.active {
                   opacity: 1;
                   color: #ffffff;
-                  background-image: url('/icons/ellipse.txt.png');
+                  background-image: url('../../public/icons/ellipse.txt.png');
                   background-size: 100% 100%;
                   background-repeat: no-repeat;
                   background-position: center;

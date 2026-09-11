@@ -160,20 +160,16 @@
                   <div class="location-box">
         <div class="location-icon-wrapper">
           <img src="icons/ellipse.txt.png" alt="" class="location-bg-ellipse">
-          @if (activeState() === 'remote') {
-            <div class="location-pin-container remote-container">
-              <img src="text-anim/remote.png" alt="Remote Icon" class="location-icon remote-icon">
-            </div>
-          } @else if (activeState() === 'relocate') {
-            <div class="location-pin-container relocate-container">
-              <img src="text-anim/reise.png" alt="Relocate Icon" class="location-icon relocate-icon">
-            </div>
-          } @else {
-            <div class="location-pin-container">
-              <img src="icons/location.png" alt="Location Icon" class="location-icon">
-              <img src="text-anim/location1.png" alt="" class="location-base-ellipse">
-            </div>
-          }
+          <div class="location-pin-container remote-container" [style.display]="activeState() === 'remote' ? 'flex' : 'none'">
+            <img src="text-anim/remote.png" alt="Remote Icon" class="location-icon remote-icon">
+          </div>
+          <div class="location-pin-container relocate-container" [style.display]="activeState() === 'relocate' ? 'flex' : 'none'">
+            <img src="text-anim/reise.png" alt="Relocate Icon" class="location-icon relocate-icon">
+          </div>
+          <div class="location-pin-container" [style.display]="activeState() === 'location' ? 'flex' : 'none'">
+            <img src="icons/location.png" alt="Location Icon" class="location-icon">
+            <img src="text-anim/location1.png" alt="" class="location-base-ellipse">
+          </div>
         </div>
         <div class="location-text-wrapper">
           <p class="location-text location-text-ghost" aria-hidden="true">

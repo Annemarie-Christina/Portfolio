@@ -1,0 +1,15 @@
+2026/09/10-12:05:52.116 254 Reusing MANIFEST c:\dev\Portfolio\scratch\edge-meas\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/09/10-12:05:52.117 254 Recovering log #16
+2026/09/10-12:05:52.118 254 Reusing old log c:\dev\Portfolio\scratch\edge-meas\Default\EdgeCoupons/coupons_data.db/000016.log 
+2026/09/10-12:05:52.226 43f0 Level-0 table #20: started
+2026/09/10-12:05:52.232 43f0 Level-0 table #20: 683376 bytes OK
+2026/09/10-12:05:52.234 43f0 Delete type=0 #16
+2026/09/10-12:05:52.235 5ff0 Compacting 4@0 + 1@1 files
+2026/09/10-12:05:52.241 5ff0 Generated table #21@0: 3 keys, 683376 bytes
+2026/09/10-12:05:52.241 5ff0 Compacted 4@0 + 1@1 files => 683376 bytes
+2026/09/10-12:05:52.242 5ff0 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/09/10-12:05:52.243 5ff0 Delete type=2 #8
+2026/09/10-12:05:52.243 5ff0 Delete type=2 #11
+2026/09/10-12:05:52.243 5ff0 Delete type=2 #14
+2026/09/10-12:05:52.243 5ff0 Delete type=2 #17
+2026/09/10-12:05:52.243 5ff0 Delete type=2 #20

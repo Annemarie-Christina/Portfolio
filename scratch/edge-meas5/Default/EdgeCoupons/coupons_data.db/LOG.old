@@ -1,0 +1,6 @@
+2026/09/10-12:09:53.462 4164 Reusing MANIFEST c:\dev\Portfolio\scratch\edge-meas5\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/09/10-12:09:53.463 4164 Recovering log #4
+2026/09/10-12:09:53.464 4164 Reusing old log c:\dev\Portfolio\scratch\edge-meas5\Default\EdgeCoupons/coupons_data.db/000004.log 
+2026/09/10-12:09:53.662 7bc0 Level-0 table #8: started
+2026/09/10-12:09:53.669 7bc0 Level-0 table #8: 683376 bytes OK
+2026/09/10-12:09:53.671 7bc0 Delete type=0 #4

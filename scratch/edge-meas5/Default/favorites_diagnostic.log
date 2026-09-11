@@ -1,0 +1,53 @@
+2026-09-10 10:09:33.611: [INFO] CurrentProfilePath: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:09:33.611: [INFO] Profiles total count: 1
+2026-09-10 10:09:33.611: [INFO] Profile: name=Profil 1 path=c:\dev\Portfolio\scratch\edge-meas5\Default lastActive=null
+2026-09-10 10:09:33.611: [INFO] LastUsedProfileDir: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:09:33.611: [INFO] VisibilityChanged: 0
+2026-09-10 10:09:33.626: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.627: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.628: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.630: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.632: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.633: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.634: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.635: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.636: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.637: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:33.662: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:09:33.663: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:09:33.663: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:09:33.663: [INFO] OnDoneLoading sync enabled: 0
+2026-09-10 10:09:33.663: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-09-10 10:09:33.663: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-09-10 10:09:33.663: [INFO] BookmarksSnapshot Startup total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-10 10:09:33.669: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:34.371: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:34.374: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:34.378: [INFO] Primary account changed.
+2026-09-10 10:09:34.378: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-09-10 10:09:34.385: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:34.387: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-10 10:09:51.481: [INFO] CurrentProfilePath: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:09:51.481: [INFO] Profiles total count: 1
+2026-09-10 10:09:51.481: [INFO] Profile: name=Profil 1 path=c:\dev\Portfolio\scratch\edge-meas5\Default lastActive=null
+2026-09-10 10:09:51.481: [INFO] LastUsedProfileDir: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:09:51.481: [INFO] VisibilityChanged: 0
+2026-09-10 10:09:51.500: [INFO] OnDoneLoading sync enabled: 0
+2026-09-10 10:09:51.500: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-09-10 10:09:51.500: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-09-10 10:09:51.500: [INFO] BookmarksSnapshot Startup total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-10 10:09:51.550: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:09:51.550: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:09:51.550: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:22:46.321: [INFO] CurrentProfilePath: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:22:46.321: [INFO] Profiles total count: 1
+2026-09-10 10:22:46.321: [INFO] Profile: name=Profil 1 path=c:\dev\Portfolio\scratch\edge-meas5\Default lastActive=null
+2026-09-10 10:22:46.321: [INFO] LastUsedProfileDir: c:\dev\Portfolio\scratch\edge-meas5\Default
+2026-09-10 10:22:46.321: [INFO] VisibilityChanged: 0
+2026-09-10 10:22:46.364: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:22:46.364: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:22:46.364: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-10 10:22:46.364: [INFO] OnDoneLoading sync enabled: 0
+2026-09-10 10:22:46.364: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-09-10 10:22:46.364: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-09-10 10:22:46.364: [INFO] BookmarksSnapshot Startup total=9 bar=9 other=0 mobile=0 showBar=0 showBarNTP=1

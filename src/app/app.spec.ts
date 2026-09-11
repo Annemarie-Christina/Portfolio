@@ -2,6 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
+  beforeAll(() => {
+    window.scrollTo = vi.fn();
+  });
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
