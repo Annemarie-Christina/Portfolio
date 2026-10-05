@@ -1,5 +1,0 @@
-2026/09/10-12:30:01.052 1a68 Creating DB c:\dev\Portfolio\scratch\edge-verify-final\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/09/10-12:30:01.088 1a68 Reusing MANIFEST c:\dev\Portfolio\scratch\edge-verify-final\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/09/10-12:30:01.306 2c58 Level-0 table #5: started
-2026/09/10-12:30:01.311 2c58 Level-0 table #5: 683273 bytes OK
-2026/09/10-12:30:01.313 2c58 Delete type=0 #3
