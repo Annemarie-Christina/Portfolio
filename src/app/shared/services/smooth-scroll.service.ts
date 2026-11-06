@@ -34,30 +34,31 @@ export class SmoothScrollService {
         smoothWheel: true,
         duration: 1.2,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        anchors: true,
-        autoToggle: true,
       });
     });
   }
 
   /**
-   * Smoothly scrolls to a target (number offset, CSS selector, or HTMLElement).
+   * Scrolls to a target (number offset, CSS selector, or HTMLElement).
+   * Defaults to immediate (instant) navigation unless overridden in options.
    */
   scrollTo(target: number | string | HTMLElement, options?: ScrollToOptions): void {
     if (this.lenis) {
+      this.lenis.resize();
       this.lenis.scrollTo(target, {
-        duration: 1.2,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        immediate: true,
+        force: true,
         ...options,
       });
     } else if (isPlatformBrowser(this.platformId)) {
+      const behavior: ScrollBehavior = options?.immediate === false ? 'smooth' : 'instant';
       if (typeof target === 'number') {
-        window.scrollTo?.({ top: target, behavior: 'smooth' });
+        window.scrollTo?.({ top: target, behavior });
       } else if (typeof target === 'string') {
         const el = document.querySelector(target);
-        el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        el?.scrollIntoView?.({ behavior, block: 'start' });
       } else if (target instanceof HTMLElement) {
-        target.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView?.({ behavior, block: 'start' });
       }
     }
   }
@@ -73,7 +74,11 @@ export class SmoothScrollService {
    * Resumes Lenis smooth scrolling (e.g. when an overlay modal is closed).
    */
   start(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.documentElement.style.removeProperty('overflow');
+    }
     this.lenis?.start();
+    this.lenis?.resize();
   }
 
   /**

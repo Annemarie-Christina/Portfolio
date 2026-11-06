@@ -77,7 +77,7 @@
   }
 
   &_left {
-    flex: 1;
+    flex: 0 0 47%;
     position: relative;
     display: flex;
     justify-content: center;
@@ -88,10 +88,10 @@
 
     .photo-container {
       position: absolute;
-      width: 550px;
-      height: 700px;
+      width: clamp(440px, 42.5vw, 525px);
+      height: clamp(560px, 54vw, 675px);
       bottom: 104px;
-      left: 55px;
+      left: clamp(-10px, 0.5vw, 10px);
       overflow: visible;
       cursor: default;
       display: flex;
@@ -103,8 +103,8 @@
         position: absolute;
         inset: 0;
         background-repeat: no-repeat;
-        background-size: contain;
-        background-position: bottom;
+        background-size: 88%;
+        background-position: bottom center;
         transition: opacity 0.8s ease, transform 0.8s ease;
         pointer-events: none;
         z-index: 0;
@@ -133,8 +133,8 @@
       }
 
       .profile-img {
-        width: 550px;
-        height: 700px;
+        width: 88%;
+        height: 88%;
         object-fit: contain;
         object-position: bottom center;
         position: relative;
@@ -156,7 +156,7 @@
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    padding: 0 2rem 104px 2rem;
+    padding: 0 1.5rem 104px 2.5rem;
     z-index: 3;
 
     .logo-box {
@@ -179,16 +179,16 @@
       flex-direction: column;
       align-items: center;
       gap: 36px;
-      padding: 0 1rem;
+      padding: 0;
 
       .name {
         font-family: Anta-Regular, sans-serif;
         color: #f8f5ec;
-        width: 610px;
-        height: 81px;
+        width: auto;
+        height: 88px;
         max-width: 100%;
-        font-size: 80px;
-        line-height: 81px;
+        font-size: clamp(3.3rem, 6.3vw, 88px);
+        line-height: 88px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -202,10 +202,10 @@
       .title {
         font-family: JosefinSans-Regular, sans-serif;
         color: #f8f5ec;
-        width: 501px;
+        width: auto;
         height: 53px;
         max-width: 100%;
-        font-size: 32px;
+        font-size: clamp(1.35rem, 2.5vw, 32px);
         line-height: 53px;
         letter-spacing: 0.15em;
         display: flex;
@@ -384,12 +384,12 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 104px;
+    height: clamp(86px, 4.1vw + 46.6px, 104px);
     background-color: $secondary-color;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 2.5rem;
+    padding: 0 clamp(24px, 2.3vw - 1.6px, 40px);
     z-index: 10;
 
             .nav-content {
@@ -399,15 +399,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: clamp(16px, 2vw, 40px);
 
       .nav-logo {
         display: flex;
         align-items: center;
+        flex-shrink: 0;
 
         .logo-container {
-          width: 66px;
-          height: 73px;
+          width: clamp(50px, 3.65vw + 15px, 66px);
+          height: clamp(55px, 4.1vw + 15.6px, 73px);
           cursor: default;
+
+          .logo-text {
+            width: 151.5%;
+          }
 
           .logo-overlay-light,
           .logo-text-light {
@@ -435,12 +441,14 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 6.3rem;
+        gap: clamp(24px, 12vw - 91px, 85px);
+        flex-shrink: 1;
+        min-width: 0;
 
         .nav-item {
-          padding: 8px 16px;
+          padding: clamp(5px, 0.6vw, 8px) clamp(9px, 1.1vw, 16px);
           font-family: $font-primary;
-          font-size: 2rem;
+          font-size: clamp(20px, 2.73vw - 6.2px, 32px);
           line-height: 1.1;
           font-weight: 500;
           color: #1a2330;
@@ -466,26 +474,28 @@
       .lang-selector {
         display: flex;
         align-items: center;
-        gap: 0.8rem;
+        flex-shrink: 0;
+        gap: 8px;
         font-family: $font-primary;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #000000;
+        font-size: 18px;
+        font-weight: 400;
+        color: #262e34;
 
         .lang-item {
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          font-size: 18px;
+          font-weight: 400;
+          padding: 5px;
           width: 42px;
           height: 28px;
           cursor: pointer;
           opacity: 1;
-          color: #000000;
-          transition: all 0.3s ease;
+          color: #262e34;
+          transition: color 0.2s ease;
           border-radius: 12px;
           line-height: 1;
-          padding-top: 2px;
-          padding-right: 3px;
 
           &:hover {
             color: #ffffff;
@@ -560,23 +570,23 @@
 
       .photo-container {
         position: relative;
-        left: 0;
+        left: -45px;
         bottom: 0;
-        width: 550px;
-        height: 705px;
+        width: 525px;
+        height: 675px;
         display: flex;
         justify-content: center;
         align-items: flex-end;
 
         &::before, &::after {
           background-position: bottom center;
-          background-size: contain;
+          background-size: 88%;
           bottom: 0;
         }
 
         .profile-img {
-          width: 100%;
-          height: 100%;
+          width: 88%;
+          height: 88%;
           object-fit: contain;
           object-position: bottom center;
         }
@@ -619,10 +629,10 @@
         .name {
           font-family: Anta-Regular, sans-serif;
           color: #f8f5ec;
-          width: 610px;
-          height: 81px;
-          font-size: 80px;
-          line-height: 81px;
+          width: auto;
+          height: 88px;
+          font-size: 88px;
+          line-height: 88px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -736,10 +746,10 @@
 
       .photo-container {
         position: absolute;
-        width: 440px;
-        height: 560px;
+        width: 420px;
+        height: 535px;
         bottom: 86px;
-        left: 15px;
+        left: -10px;
         overflow: visible;
         cursor: default;
         display: flex;
@@ -751,8 +761,8 @@
           position: absolute;
           inset: 0;
           background-repeat: no-repeat;
-          background-size: contain;
-          background-position: bottom;
+          background-size: 88%;
+          background-position: bottom center;
           transition: opacity 0.8s ease, transform 0.8s ease;
           pointer-events: none;
           z-index: 0;
@@ -781,8 +791,8 @@
         }
 
         .profile-img {
-          width: 100%;
-          height: 100%;
+          width: 88%;
+          height: 88%;
           object-fit: contain;
           object-position: bottom center;
           position: relative;
@@ -886,30 +896,36 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 86px;
+      height: clamp(86px, 4.1vw + 46.6px, 104px);
       background-color: $secondary-color;
       display: flex !important;
       align-items: center;
       justify-content: center;
-      padding: 0 2rem;
+      padding: 0 clamp(24px, 2.3vw - 1.6px, 40px);
       z-index: 10;
 
       .nav-content {
-        max-width: 960px;
+        max-width: 1340px;
         width: 100%;
         height: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: clamp(16px, 2vw, 40px);
 
         .nav-logo {
           display: flex;
           align-items: center;
+          flex-shrink: 0;
 
           .logo-container {
-            width: 54px;
-            height: 60px;
+            width: clamp(50px, 3.65vw + 15px, 66px);
+            height: clamp(55px, 4.1vw + 15.6px, 73px);
             cursor: default;
+
+            .logo-text {
+              width: 151.5%;
+            }
 
             .logo-overlay-light,
             .logo-text-light {
@@ -941,12 +957,14 @@
           position: relative;
           display: flex !important;
           align-items: center;
-          gap: 2.5rem;
+          gap: clamp(24px, 12vw - 91px, 85px);
+          flex-shrink: 1;
+          min-width: 0;
 
           .nav-item {
-            padding: 6px 12px;
+            padding: clamp(5px, 0.6vw, 8px) clamp(9px, 1.1vw, 16px);
             font-family: $font-primary;
-            font-size: 1.35rem;
+            font-size: clamp(20px, 2.73vw - 6.2px, 32px);
             line-height: 1.1;
             font-weight: 500;
             color: #1a2330;
@@ -972,26 +990,28 @@
         .lang-selector {
           display: flex !important;
           align-items: center;
-          gap: 0.6rem;
+          flex-shrink: 0;
+          gap: 8px;
           font-family: $font-primary;
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: #000000;
+          font-size: 18px;
+          font-weight: 400;
+          color: #262e34;
 
           .lang-item {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 24px;
+            font-size: 18px;
+            font-weight: 400;
+            padding: 5px;
+            width: 42px;
+            height: 28px;
             cursor: pointer;
             opacity: 1;
-            color: #000000;
-            transition: all 0.3s ease;
+            color: #262e34;
+            transition: color 0.2s ease;
             border-radius: 10px;
             line-height: 1;
-            padding-top: 2px;
-            padding-right: 3px;
 
             &:hover {
               color: #ffffff;
@@ -1059,19 +1079,20 @@
         overflow: visible;
         display: flex;
         justify-content: center;
-        align-items: center;
+        align-items: flex-end;
         margin-top: 6px;
 
         &::before, &::after {
-          width: 295px;
-          min-width: 295px;
-          max-width: 295px;
-          height: 315px;
-          min-height: 315px;
-          max-height: 315px;
+          width: 266px;
+          min-width: 266px;
+          max-width: 266px;
+          height: 284px;
+          min-height: 284px;
+          max-height: 284px;
+          background-size: contain;
           flex-shrink: 0;
           left: 50%;
-          margin-left: -147.5px;
+          margin-left: -133px;
           transform: none;
           bottom: 0;
           top: auto;
@@ -1102,12 +1123,12 @@
 
         .profile-img {
           position: relative;
-          width: 265px;
-          min-width: 265px;
-          max-width: 265px;
-          height: 370px;
-          min-height: 370px;
-          max-height: 370px;
+          width: 240px;
+          min-width: 240px;
+          max-width: 240px;
+          height: 335px;
+          min-height: 335px;
+          max-height: 335px;
           flex-shrink: 0;
           bottom: auto;
           left: auto;
@@ -1250,6 +1271,10 @@
               width: 58px;
               height: 72px;
               margin-top: 0;
+
+              .logo-text {
+                width: 100px;
+              }
 
               .logo-overlay-dark,
               .logo-text-dark {
@@ -1438,7 +1463,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 8rem 4rem 0 4rem;
+  padding: 4.5rem 4rem 0 4rem;
   background-color: $bg-color;
   box-sizing: border-box;
 
@@ -1447,7 +1472,7 @@
     font-size: clamp(3rem, 2.5rem + 3vw, 5.5rem);
     color: $secondary-color;
     text-align: center;
-    margin-bottom: 5rem;
+    margin-bottom: 3.5rem;
     font-weight: 400;
     width: auto;
     max-width: 860px;
@@ -1598,7 +1623,7 @@
     gap: 2.5rem;
     max-width: 380px;
     width: 380px;
-    min-height: 176px;
+    min-height: auto;
     box-sizing: border-box;
     margin-left: 0;
 
@@ -2756,7 +2781,8 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 20px 0 8rem 0;
+  min-height: calc(100vh - 214px);
+  padding: 12px 0 6rem 0;
   background-color: $bg-color;
   box-sizing: border-box;
   position: relative; // For absolute positioning of scroll-up button
@@ -2766,7 +2792,7 @@
     font-size: clamp(3rem, 2.5rem + 3vw, 5.5rem);
     color: $secondary-color;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     font-weight: 400;
     display: flex;
     align-items: center;
@@ -2782,8 +2808,8 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4rem;
-    min-height: 661px;
+    gap: 2.25rem;
+    min-height: auto;
   }
 
   .contact-intro {
@@ -2812,7 +2838,7 @@
       font-size: 1.125rem;
       font-weight: 500;
       color: #89bcd9;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       margin-bottom: 0;
     }
   }
@@ -2957,7 +2983,7 @@
 
         .textarea-control {
           border-radius: 20px;
-          height: 180px;
+          height: 160px;
           resize: none;
           padding: 1.2rem 1.8rem;
 
@@ -2976,7 +3002,7 @@
       }
 
       .msg-group {
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
       }
 
       .form-bottom-row {
@@ -3754,12 +3780,12 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 104px;
+    height: clamp(86px, 4.1vw + 46.6px, 104px);
     background-color: $secondary-color;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 2.5rem;
+    padding: 0 clamp(24px, 2.3vw - 1.6px, 40px);
     z-index: 100;
 
     .nav-content {
@@ -3769,19 +3795,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: clamp(16px, 2vw, 40px);
 
       .nav-container {
         display: flex;
         align-items: center;
         width: auto;
+        flex-shrink: 0;
 
         .nav-logo {
           display: flex;
           align-items: center;
           .logo-container {
-            width: 66px;
-            height: 73px;
+            width: clamp(50px, 3.65vw + 15px, 66px);
+            height: clamp(55px, 4.1vw + 15.6px, 73px);
             cursor: pointer;
+
+            .logo-text {
+              width: 151.5%;
+            }
 
             .logo-overlay-light,
             .logo-text-light {
@@ -3810,12 +3842,14 @@
         position: relative;
         display: flex;
         align-items: center;
-        gap: 6.3rem;
+        gap: clamp(24px, 12vw - 91px, 85px);
+        flex-shrink: 1;
+        min-width: 0;
 
         .nav-item {
-          padding: 8px 16px;
+          padding: clamp(5px, 0.6vw, 8px) clamp(9px, 1.1vw, 16px);
           font-family: $font-primary;
-          font-size: 2rem;
+          font-size: clamp(20px, 2.73vw - 6.2px, 32px);
           line-height: 1.1;
           font-weight: 500;
           color: #1a2330;
@@ -3841,26 +3875,28 @@
       .lang-selector {
         display: flex;
         align-items: center;
-        gap: 0.8rem;
+        flex-shrink: 0;
+        gap: 8px;
         font-family: $font-primary;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #1a2330;
+        font-size: 18px;
+        font-weight: 400;
+        color: #262e34;
 
         .lang-item {
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          font-size: 18px;
+          font-weight: 400;
+          padding: 5px;
           width: 42px;
           height: 28px;
           cursor: pointer;
-          opacity: 0.6;
-          transition: all 0.3s ease;
+          opacity: 1;
+          transition: color 0.2s ease;
           border-radius: 12px;
           line-height: 1;
-          padding-top: 2px;
-          padding-right: 3px;
-          color: #1a2330;
+          color: #262e34;
 
           &.active {
             opacity: 1;
@@ -3935,6 +3971,11 @@
     color: #89bcd9;
     margin-bottom: 8px;
     font-weight: 700;
+
+    &.section-main-title {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
   }
 
   .imprint-content {
@@ -4086,6 +4127,10 @@
               width: 58px;
               height: 72px;
               margin-top: 10px;
+
+              .logo-text {
+                width: 100px;
+              }
 
               .logo-overlay-dark,
               .logo-text-dark {

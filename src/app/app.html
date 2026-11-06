@@ -3,7 +3,7 @@
     <!-- Left Column: Profile image with circular blue background -->
         <div class="hero_left">
       <div class="photo-container" [class.clicked]="isClicked()" [class.menu-open]="isMenuOpen()" (click)="toggleClicked()">
-        <img class="profile-img" src="imgs/profil_foto.png" alt="Annemarie Halip" width="535" height="683">
+        <img class="profile-img" src="imgs/profil_foto.png" alt="Annemarie Halip" width="495" height="630">
       </div>
     </div>
 
@@ -59,7 +59,7 @@
     </a>
     <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link linkedin" title="LinkedIn" aria-label="LinkedIn">
       <svg class="social-icon linkedin" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
-        <circle class="bg-circle" cx="15" cy="15" r="14.5" />
+        <circle class="bg-circle" cx="15" cy="15" r="14.25" />
         <path class="icon-path" d="M5.7002 22.0996H10.4004V9.59961H5.7002V22.0996ZM20.4961 9.26953C19.4862 9.09782 18.4287 9.21766 17.5166 9.57324C17.0765 9.74483 16.6616 9.97549 16.2998 10.2617V9.59961H11.5996V22.0996H16.2002V15.5C16.2002 14.0464 17.1089 13.3645 17.917 13.3369C18.3306 13.3228 18.7389 13.4749 19.0479 13.8037C19.3562 14.132 19.5996 14.6751 19.5996 15.5V22.0996H24.4004V14.2998C24.4004 12.7745 23.956 11.596 23.2227 10.752C22.4923 9.91147 21.5089 9.44178 20.4961 9.26953ZM8 4.5C7.46001 4.5 6.85724 4.7571 6.40039 5.09961L6.34277 5.14258L6.2998 5.2002C5.96701 5.64397 5.70025 6.14847 5.7002 6.7998C5.7002 7.42887 5.94872 8.03185 6.2998 8.5L6.32129 8.52832L6.34668 8.55371C6.75129 8.9582 7.38364 9.2002 8 9.2002C8.55843 9.2002 9.24162 8.99041 9.58691 8.42871C10.0772 8.01247 10.2998 7.38776 10.2998 6.7998C10.2998 6.14847 10.033 5.64397 9.7002 5.2002L9.67871 5.17188L9.65332 5.14648L9.56738 5.06738C9.35957 4.88892 9.10173 4.7569 8.86035 4.66797C8.58159 4.56528 8.27227 4.5 8 4.5Z" />
       </svg>
     </a>
@@ -804,7 +804,7 @@
                 [(ngModel)]="contactEmail" 
                 #emailInput="ngModel" 
                 required 
-                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                pattern="^\s*[^\s@]+@[^\s@]+\.[^\s@]{2,}\s*$"
                 [placeholder]="currentLang() === 'DE' ? 'Deine E-Mail' : 'Your Email'"
                 class="form-control"
                 [class.is-invalid]="emailInput.touched && emailInput.invalid">
@@ -897,7 +897,7 @@
         <!-- Left Column: Legal Link & Copyright -->
     <div class="footer-left">
                   <a (click)="toggleLegalNotice(true)" class="legal-link" style="cursor: pointer;">
-        @if (currentLang() === 'DE') { Impressum } @else { Legal notice }
+        @if (currentLang() === 'DE') { Impressum & Datenschutz } @else { Imprint & Privacy }
       </a>
       <p class="copyright">© Annemarie Halip 2026</p>
     </div>
@@ -934,7 +934,7 @@
           </a>
           <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link linkedin" title="LinkedIn" aria-label="LinkedIn">
             <svg class="social-icon linkedin" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
-              <circle class="bg-circle" cx="15" cy="15" r="14.5" />
+              <circle class="bg-circle" cx="15" cy="15" r="14.25" />
               <path class="icon-path" d="M5.7002 22.0996H10.4004V9.59961H5.7002V22.0996ZM20.4961 9.26953C19.4862 9.09782 18.4287 9.21766 17.5166 9.57324C17.0765 9.74483 16.6616 9.97549 16.2998 10.2617V9.59961H11.5996V22.0996H16.2002V15.5C16.2002 14.0464 17.1089 13.3645 17.917 13.3369C18.3306 13.3228 18.7389 13.4749 19.0479 13.8037C19.3562 14.132 19.5996 14.6751 19.5996 15.5V22.0996H24.4004V14.2998C24.4004 12.7745 23.956 11.596 23.2227 10.752C22.4923 9.91147 21.5089 9.44178 20.4961 9.26953ZM8 4.5C7.46001 4.5 6.85724 4.7571 6.40039 5.09961L6.34277 5.14258L6.2998 5.2002C5.96701 5.64397 5.70025 6.14847 5.7002 6.7998C5.7002 7.42887 5.94872 8.03185 6.2998 8.5L6.32129 8.52832L6.34668 8.55371C6.75129 8.9582 7.38364 9.2002 8 9.2002C8.55843 9.2002 9.24162 8.99041 9.58691 8.42871C10.0772 8.01247 10.2998 7.38776 10.2998 6.7998C10.2998 6.14847 10.033 5.64397 9.7002 5.2002L9.67871 5.17188L9.65332 5.14648L9.56738 5.06738C9.35957 4.88892 9.10173 4.7569 8.86035 4.66797C8.58159 4.56528 8.27227 4.5 8 4.5Z" />
             </svg>
           </a>
@@ -1038,10 +1038,10 @@
         </button>
 
         @if (currentLang() === 'DE') {
-          <h2 class="legal-notice-title">Rechtlicher Hinweis</h2>
+          <h2 class="legal-notice-title">Impressum & Datenschutz</h2>
           
           <div class="legal-notice-section">
-            <h3>Impressum</h3>
+            <h3 class="section-main-title">Impressum</h3>
             <div class="imprint-content">
               <ul>
                 <li>Annemarie Halip</li>
@@ -1083,11 +1083,62 @@
             <h3>Freistellung</h3>
             <p>Sie erklären sich damit einverstanden, uns, die aufgeführten Studierenden, die Developer Akademie sowie unsere verbundenen Unternehmen, Partner, Führungskräfte, Direktoren, Agenten und Mitarbeiter schadlos zu halten, zu verteidigen und von jeglichen Ansprüchen, Forderungen, Verlusten, Schäden, Kosten oder Haftungen (einschließlich angemessener Anwaltsgebühren) freizustellen, die sich aus Ihrer Nutzung des Portfolios und/oder Ihrem Verstoß gegen dieses Impressum ergeben.</p>
           </div>
-        } @else {
-          <h2 class="legal-notice-title">Legal Notice</h2>
           
           <div class="legal-notice-section">
-            <h3>Imprint</h3>
+            <h3 class="section-main-title">Datenschutzerklärung</h3>
+            <p>Diese Seite beschreibt, wie personenbezogene Daten verarbeitet werden, wenn Sie meine Website besuchen oder mit mir Kontakt aufnehmen.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Verantwortliche Stelle</h3>
+            <p>Ich bin für die über diese Website erhobenen personenbezogenen Daten verantwortlich. Bei Fragen zum Datenschutz können Sie mich über die unten angegebene E-Mail-Adresse kontaktieren.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Website-Hosting</h3>
+            <p>Beim Besuch dieser Website können bestimmte technische Informationen wie Ihre IP-Adresse, der Browsertyp und die Zugriffszeit vom Hosting-Anbieter erfasst werden, um die Sicherheit und ordnungsgemäße Funktionalität der Website zu gewährleisten.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Kontaktformular</h3>
+            <p>Wenn Sie mir über das Kontaktformular eine Nachricht senden, erhebe ich Ihren Namen, Ihre E-Mail-Adresse und den Nachrichteninhalt. Diese Informationen werden ausschließlich verwendet, um auf Ihre Anfrage zu antworten und mit Ihnen zu kommunizieren.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>E-Mail-Kommunikation</h3>
+            <p>Über die Website gesendete Nachrichten werden an meine E-Mail-Adresse weitergeleitet. E-Mail- und Hosting-Anbieter können im Rahmen der Bereitstellung dieser Dienste Informationen verarbeiten.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Datenspeicherung</h3>
+            <p>Personenbezogene Daten werden nur so lange gespeichert, wie es für die Bearbeitung von Anfragen und die damit verbundene Kommunikation erforderlich ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Spracheinstellungen</h3>
+            <p>Ihre ausgewählte Website-Sprache kann im lokalen Speicher Ihres Browsers gespeichert werden, damit Ihre Einstellung bei zukünftigen Besuchen erhalten bleibt.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Externe Links</h3>
+            <p>Diese Website kann Links zu GitHub, LinkedIn und anderen externen Plattformen enthalten. Sobald Sie auf diese Websites zugreifen, gelten deren jeweilige Datenschutzrichtlinien.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Ihre Datenschutzrechte</h3>
+            <p>Gemäß der DSGVO können Sie Auskunft über Ihre personenbezogenen Daten sowie deren Berichtigung oder Löschung verlangen. Sie haben außerdem das Recht, die Verarbeitung einzuschränken oder ihr zu widersprechen sowie eine Beschwerde bei einer Datenschutzaufsichtsbehörde einzureichen.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Kontaktinformationen</h3>
+            <p>Bei Fragen, Anfragen oder Bedenken bezüglich Ihrer personenbezogenen Daten können Sie mich gerne kontaktieren:</p>
+            <p>E-Mail: <a href="mailto:annehalip@gmail.com">annehalip@gmail.com</a></p>
+          </div>
+        } @else {
+          <h2 class="legal-notice-title">Imprint & Privacy</h2>
+          
+          <div class="legal-notice-section">
+            <h3 class="section-main-title">Imprint</h3>
             <div class="imprint-content">
               <ul>
                 <li>Annemarie Halip</li>
@@ -1129,6 +1180,57 @@
             <h3>Indemnity</h3>
             <p>You agree to indemnify, defend and hold harmless us, the listed students, the Developer Akademie, and our affiliates, partners, officers, directors, agents, and employees, from and against any claim, demand, loss, damage, cost, or liability (including reasonable legal fees) arising out of or relating to your use of Portfolio and/or your breach of this Legal Notice.</p>
           </div>
+          
+          <div class="legal-notice-section">
+            <h3 class="section-main-title">Privacy Policy</h3>
+            <p>This page describes how personal information is handled when you visit my website or get in touch with me.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Data Controller</h3>
+            <p>I am responsible for the personal information collected through this website. For privacy-related questions, you can contact me using the email address provided below.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Website Hosting</h3>
+            <p>When visiting this website, certain technical information, such as your IP address, browser type and access time, may be collected by the hosting provider to ensure website security and proper functionality.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Contact Form</h3>
+            <p>If you send me a message through the contact form, I collect your name, email address and message content. This information is used only to reply to your request and communicate with you.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Email Communication</h3>
+            <p>Messages submitted through the website are forwarded to my email address. Email and hosting providers may process information as part of delivering these services.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Data Storage</h3>
+            <p>Personal information is kept only for as long as necessary to handle enquiries and any related communication, unless legal obligations require longer storage.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Language Settings</h3>
+            <p>Your selected website language may be saved in your browser's local storage so that your preference is remembered during future visits.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>External Links</h3>
+            <p>This website may include links to GitHub, LinkedIn and other external platforms. Once you access these websites, their individual privacy policies apply.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Your Privacy Rights</h3>
+            <p>Under GDPR, you can request access to, correction or deletion of your personal information. You may also have the right to restrict or object to its processing and submit a complaint to a data protection authority.</p>
+          </div>
+          
+          <div class="legal-notice-section">
+            <h3>Contact Information</h3>
+            <p>For questions, requests or concerns regarding your personal data, feel free to contact me:</p>
+            <p>Email: <a href="mailto:annehalip@gmail.com">annehalip@gmail.com</a></p>
+          </div>
         }
       </div>
     </div>
@@ -1139,7 +1241,7 @@
         <!-- Left Column: Legal Link & Copyright -->
         <div class="footer-left">
           <a (click)="toggleLegalNotice(false); scrollToTop()" class="legal-link" style="pointer-events: none; text-decoration: none; cursor: default;">
-            @if (currentLang() === 'DE') { Impressum } @else { Legal notice }
+            @if (currentLang() === 'DE') { Impressum & Datenschutz } @else { Imprint & Privacy }
           </a>
           <p class="copyright">© Annemarie Halip 2026</p>
         </div>
@@ -1176,7 +1278,7 @@
           </a>
           <a href="https://linkedin.com/in/christina-annemarie-halip" target="_blank" class="social-link linkedin" title="LinkedIn" aria-label="LinkedIn">
             <svg class="social-icon linkedin" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
-              <circle class="bg-circle" cx="15" cy="15" r="14.5" />
+              <circle class="bg-circle" cx="15" cy="15" r="14.25" />
               <path class="icon-path" d="M5.7002 22.0996H10.4004V9.59961H5.7002V22.0996ZM20.4961 9.26953C19.4862 9.09782 18.4287 9.21766 17.5166 9.57324C17.0765 9.74483 16.6616 9.97549 16.2998 10.2617V9.59961H11.5996V22.0996H16.2002V15.5C16.2002 14.0464 17.1089 13.3645 17.917 13.3369C18.3306 13.3228 18.7389 13.4749 19.0479 13.8037C19.3562 14.132 19.5996 14.6751 19.5996 15.5V22.0996H24.4004V14.2998C24.4004 12.7745 23.956 11.596 23.2227 10.752C22.4923 9.91147 21.5089 9.44178 20.4961 9.26953ZM8 4.5C7.46001 4.5 6.85724 4.7571 6.40039 5.09961L6.34277 5.14258L6.2998 5.2002C5.96701 5.64397 5.70025 6.14847 5.7002 6.7998C5.7002 7.42887 5.94872 8.03185 6.2998 8.5L6.32129 8.52832L6.34668 8.55371C6.75129 8.9582 7.38364 9.2002 8 9.2002C8.55843 9.2002 9.24162 8.99041 9.58691 8.42871C10.0772 8.01247 10.2998 7.38776 10.2998 6.7998C10.2998 6.14847 10.033 5.64397 9.7002 5.2002L9.67871 5.17188L9.65332 5.14648L9.56738 5.06738C9.35957 4.88892 9.10173 4.7569 8.86035 4.66797C8.58159 4.56528 8.27227 4.5 8 4.5Z" />
             </svg>
           </a>

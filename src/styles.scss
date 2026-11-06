@@ -4,11 +4,6 @@
 
 @use 'lenis/dist/lenis.css';
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
-}
-
 html, body {
   min-width: 320px;
 }

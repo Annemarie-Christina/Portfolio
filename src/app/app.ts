@@ -189,6 +189,7 @@ export class App implements OnInit, OnDestroy {
     if (this.isMenuOpen()) {
       this.isMenuOpen.set(false);
     }
+    this.activeSection.set('why-me');
     this.smoothScrollService.scrollTo(0);
   }
 
