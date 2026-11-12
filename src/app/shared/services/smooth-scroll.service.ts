@@ -40,18 +40,20 @@ export class SmoothScrollService {
 
   /**
    * Scrolls to a target (number offset, CSS selector, or HTMLElement).
-   * Defaults to immediate (instant) navigation unless overridden in options.
+   * Defaults to smooth navigation unless overridden in options.
    */
   scrollTo(target: number | string | HTMLElement, options?: ScrollToOptions): void {
     if (this.lenis) {
       this.lenis.resize();
       this.lenis.scrollTo(target, {
-        immediate: true,
+        immediate: false,
         force: true,
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         ...options,
       });
     } else if (isPlatformBrowser(this.platformId)) {
-      const behavior: ScrollBehavior = options?.immediate === false ? 'smooth' : 'instant';
+      const behavior: ScrollBehavior = options?.immediate ? 'instant' : 'smooth';
       if (typeof target === 'number') {
         window.scrollTo?.({ top: target, behavior });
       } else if (typeof target === 'string') {

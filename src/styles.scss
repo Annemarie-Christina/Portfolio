@@ -4,6 +4,10 @@
 
 @use 'lenis/dist/lenis.css';
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   min-width: 320px;
 }
