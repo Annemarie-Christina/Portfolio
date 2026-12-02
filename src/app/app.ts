@@ -1,17 +1,19 @@
 import { Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { SmoothScrollService } from './shared/services/smooth-scroll.service';
+import { Hero } from './features/hero/hero';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  imports: [FormsModule],
+  imports: [FormsModule, Hero],
 })
 export class App implements OnInit, OnDestroy {
   protected readonly smoothScrollService = inject(SmoothScrollService);
+  private readonly http = inject(HttpClient);
   protected readonly title = signal('portfolio-app');
-  protected readonly isClicked = signal(false);
   protected readonly currentLang = signal<'EN' | 'DE'>('EN');
   protected readonly activeProject = signal<number>(1);
   protected readonly showLegalNotice = signal(false);
@@ -140,10 +142,6 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
-  toggleClicked() {
-    this.isClicked.update(val => !val);
-  }
-
   toggleLegalNotice(show: boolean) {
     this.showLegalNotice.set(show);
     if (show) {
@@ -193,24 +191,41 @@ export class App implements OnInit, OnDestroy {
     this.smoothScrollService.scrollTo(0);
   }
 
+  post = {
+    endPoint: 'sendMail.php',
+    body: (payload: any) => JSON.stringify(payload),
+    options: {
+      headers: {
+        'Content-Type': 'text/plain',
+      },
+      responseType: 'text' as const,
+    },
+  };
+
   onSubmitForm(form: any) {
     if (form.valid && this.contactPrivacy) {
-      console.log('Sending message:', {
+      const contactData = {
         name: this.contactName,
         email: this.contactEmail,
         message: this.contactMessage,
-      });
-      this.formSubmitted.set(true);
+      };
 
-      // Reset form after a brief visual confirmation
-      setTimeout(() => {
-        form.resetForm();
-        this.contactName = '';
-        this.contactEmail = '';
-        this.contactMessage = '';
-        this.contactPrivacy = false;
-        this.formSubmitted.set(false);
-      }, 3000);
+      this.http.post(this.post.endPoint, this.post.body(contactData), this.post.options).subscribe({
+        next: () => {
+          this.formSubmitted.set(true);
+          setTimeout(() => {
+            form.resetForm();
+            this.contactName = '';
+            this.contactEmail = '';
+            this.contactMessage = '';
+            this.contactPrivacy = false;
+            this.formSubmitted.set(false);
+          }, 3000);
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
     } else {
       // Mark all fields as touched to trigger validation visuals
       if (form && form.controls) {
