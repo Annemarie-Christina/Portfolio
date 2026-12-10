@@ -84,4 +84,42 @@ describe('App', () => {
     expect(app['isMenuOpen']()).toBe(false);
     expect(app['activeSection']()).toBe('projects');
   });
+
+  it('should keep contact submit button disabled until all fields and privacy checkbox are valid', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const nameInput = compiled.querySelector('#name') as HTMLInputElement;
+    const emailInput = compiled.querySelector('#email') as HTMLInputElement;
+    const messageInput = compiled.querySelector('#message') as HTMLTextAreaElement;
+    const privacyCheckbox = compiled.querySelector('input[name="privacy"]') as HTMLInputElement;
+    const submitBtn = compiled.querySelector('.btn-submit') as HTMLButtonElement;
+
+    expect(submitBtn.disabled).toBe(true);
+
+    nameInput.value = 'Björn Daigger';
+    nameInput.dispatchEvent(new Event('input'));
+    emailInput.value = 'bjoern.daigger@developerakademie.com';
+    emailInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(submitBtn.disabled).toBe(true);
+
+    messageInput.value = 'Schicke Page';
+    messageInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(submitBtn.disabled).toBe(true);
+
+    privacyCheckbox.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(submitBtn.disabled).toBe(false);
+  });
 });

@@ -24,7 +24,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
         $headers = array();
         $headers[] = 'MIME-Version: 1.0';
         $headers[] = 'Content-type: text/html; charset=utf-8';
-        $headers[] = "From: noreply@annemarie-halip.de";
+        $headers[] = "From: noreply@annemariehalip.de";
         $headers[] = "Reply-To: $email";
 
         mail($recipient, $subject, $body, implode("\r\n", $headers));

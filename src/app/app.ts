@@ -1,5 +1,5 @@
 import { Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { SmoothScrollService } from './shared/services/smooth-scroll.service';
 import { Hero } from './features/hero/hero';
@@ -202,12 +202,22 @@ export class App implements OnInit, OnDestroy {
     },
   };
 
-  onSubmitForm(form: any) {
-    if (form.valid && this.contactPrivacy) {
+  isContactFormValid(form: NgForm): boolean {
+    return Boolean(
+      form.valid &&
+      this.contactName.trim().length > 0 &&
+      this.contactEmail.trim().length > 0 &&
+      this.contactMessage.trim().length > 0 &&
+      this.contactPrivacy
+    );
+  }
+
+  onSubmitForm(form: NgForm) {
+    if (this.isContactFormValid(form)) {
       const contactData = {
-        name: this.contactName,
-        email: this.contactEmail,
-        message: this.contactMessage,
+        name: this.contactName.trim(),
+        email: this.contactEmail.trim(),
+        message: this.contactMessage.trim(),
       };
 
       this.http.post(this.post.endPoint, this.post.body(contactData), this.post.options).subscribe({

@@ -18,7 +18,7 @@
     <div class="why-me-left">
                   <div class="location-box">
         <div class="location-icon-wrapper">
-          <img src="icons/ellipse.txt.png" alt="" class="location-bg-ellipse">
+          <img src="icon/ellipse.txt.png" alt="" class="location-bg-ellipse">
           <div class="location-pin-container remote-container" [style.display]="activeState() === 'remote' ? 'flex' : 'none'">
             <img src="text-anim/remote.png" alt="Remote Icon" class="location-icon remote-icon">
           </div>
@@ -26,7 +26,7 @@
             <img src="text-anim/reise.png" alt="Relocate Icon" class="location-icon relocate-icon">
           </div>
           <div class="location-pin-container" [style.display]="activeState() === 'location' ? 'flex' : 'none'">
-            <img src="icons/location.png" alt="Location Icon" class="location-icon">
+            <img src="icon/location.png" alt="Location Icon" class="location-icon">
             <img src="text-anim/location1.png" alt="" class="location-base-ellipse">
           </div>
         </div>
@@ -203,9 +203,9 @@
               </div>
               <p class="block-desc">
                 @if (currentLang() === 'DE') {
-                  Ein Echtzeit-Chat-Messenger inspiriert von Slack. Ermöglicht Benutzern das Erstellen von Channels, Direktnachrichten, Thread-Antworten und das Teilen von Dateien.
+                  Eine interaktive Essensbestell-App, inspiriert von Lieferando. Benutzer können Gerichte durchstöbern, zum Warenkorb hinzufügen, Mengen anpassen und den Gesamtpreis live berechnen lassen.
                 } @else {
-                  A real-time chat messenger inspired by Slack. Allows users to create channels, send direct messages, reply in threads, and share files.
+                  An interactive food ordering web app inspired by Lieferando. Users can browse dishes, add items to the shopping cart, adjust quantities, and see the live total price.
                 }
               </p>
             </div>
@@ -221,9 +221,9 @@
               </div>
               <p class="block-desc">
                 @if (currentLang() === 'DE') {
-                  Entwicklung in einem Team mit agilen Methoden (Scrum). Klare Verteilung der Aufgaben und regelmäßige Code Reviews zur Qualitätssicherung.
+                  Strukturierte Umsetzung mit klarer Trennung von Daten, Logik und Darstellung. Dynamisches Rendern der Speisekarte und des Warenkorbs über modulare JavaScript-Funktionen sowie responsives Design.
                 } @else {
-                  Developed in a team using agile methodologies (Scrum). Clear task distribution and regular code reviews to ensure quality.
+                  Structured implementation with a clear separation of data, logic, and presentation. Dynamic rendering of the menu and shopping cart using modular JavaScript functions and responsive design.
                 }
               </p>
             </div>
@@ -239,9 +239,9 @@
               </div>
               <p class="block-desc">
                 @if (currentLang() === 'DE') {
-                  Vertiefte Kenntnisse in Angular, asynchroner Programmierung mit RxJS und Echtzeit-Datenbanken (Firebase Firestore) für Instant Messaging.
+                  Vertiefte Kenntnisse in DOM-Manipulation, Event-Handling und dynamischer Zustandsverwaltung mit reinem JavaScript (Vanilla JS) für einen reibungslosen Bestellprozess.
                 } @else {
-                  Deepened knowledge of Angular, asynchronous programming with RxJS, and real-time databases (Firebase Firestore) for instant messaging.
+                  Deepened knowledge of DOM manipulation, event handling, and dynamic state management in Vanilla JavaScript for a smooth ordering experience.
                 }
               </p>
             </div>
@@ -256,10 +256,10 @@
 
           <div class="project-media-side">
             <div class="mobile-project-header">
-              <h2>DA Bubble</h2>
+              <h2>Bestell App</h2>
               <p>
                 <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
-                Angular, TypeScript, Firebase
+                HTML, CSS, JavaScript
               </p>
               <p>
                 <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
@@ -272,12 +272,11 @@
               <div class="tech-icons">
                 <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
                 <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
-                <img src="skill-icons/typescript.png" alt="TypeScript" class="tech-icon">
-                <img src="skill-icons/angular.png" alt="Angular" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
               </div>
             </div>
             <div class="project-image-wrapper">
-              <img src="imgs/bestelapp.png" alt="DABubble Mockup" class="project-img">
+              <img src="imgs/bestelapp.png" alt="Bestell App Mockup" class="project-img">
             </div>
           </div>
         </div>
@@ -499,7 +498,7 @@
               </div>
               <p class="block-desc">
                 @if (currentLang() === 'DE') {
-                  Ich setze auf modulare Komponenten und eine klare Trennung von Logik und Design. Durch sprechende Namen und saubere Dokumentation bleibt der Code auch pentru andere leicht wartbar und skalierbar.
+                  Ich setze auf modulare Komponenten und eine klare Trennung von Logik und Design. Durch sprechende Namen und saubere Dokumentation bleibt der Code auch für andere leicht wartbar und skalierbar.
                 } @else {
                   I rely on modular components and a clear separation of logic and design. By using descriptive naming and clean documentation, the code remains easily maintainable and scalable for others.
                 }
@@ -643,8 +642,8 @@
                 required 
                 [placeholder]="currentLang() === 'DE' ? 'Dein Name' : 'Your name'"
                 class="form-control"
-                [class.is-invalid]="nameInput.touched && nameInput.invalid">
-              @if (nameInput.touched && nameInput.invalid) {
+                [class.is-invalid]="nameInput.touched && (nameInput.invalid || !contactName.trim())">
+              @if (nameInput.touched && (nameInput.invalid || !contactName.trim())) {
                 <span class="error-msg">
                   @if (currentLang() === 'DE') { Name ist erforderlich } @else { Name is required }
                 </span>
@@ -692,8 +691,8 @@
               required 
               [placeholder]="currentLang() === 'DE' ? 'Deine Nachricht' : 'Your message'"
               class="form-control textarea-control"
-              [class.is-invalid]="messageInput.touched && messageInput.invalid"></textarea>
-            @if (messageInput.touched && messageInput.invalid) {
+              [class.is-invalid]="messageInput.touched && (messageInput.invalid || !contactMessage.trim())"></textarea>
+            @if (messageInput.touched && (messageInput.invalid || !contactMessage.trim())) {
               <span class="error-msg">
                 @if (currentLang() === 'DE') { Nachricht ist erforderlich } @else { Message is required }
               </span>
@@ -731,7 +730,8 @@
             <div class="form-submit">
               <button 
                 type="submit" 
-                class="btn-submit">
+                class="btn-submit"
+                [disabled]="!isContactFormValid(contactForm)">
                 @if (currentLang() === 'DE') { Senden } @else { Send }
               </button>
             </div>
