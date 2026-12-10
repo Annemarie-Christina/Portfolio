@@ -8,6 +8,8 @@ describe('App', () => {
   });
 
   beforeEach(async () => {
+    window.history.replaceState({}, '', '/');
+    window.localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideHttpClient()],
@@ -121,5 +123,28 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(submitBtn.disabled).toBe(false);
+  });
+
+  it('should update URL to /imprint and stay on Imprint & Privacy after reload', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+
+    app.setLanguage('DE');
+    app.toggleLegalNotice(true);
+    expect(window.location.pathname).toBe('/imprint');
+    expect(app['showLegalNotice']()).toBe(true);
+
+    // Simulate a full page reload on /imprint
+    const reloadedFixture = TestBed.createComponent(App);
+    reloadedFixture.detectChanges();
+    const reloadedApp = reloadedFixture.componentInstance;
+    expect(reloadedApp['showLegalNotice']()).toBe(true);
+    expect(reloadedApp['currentLang']()).toBe('DE');
+
+    // Closing restores root URL
+    reloadedApp.toggleLegalNotice(false);
+    expect(window.location.pathname).toBe('/');
+    expect(reloadedApp['showLegalNotice']()).toBe(false);
   });
 });

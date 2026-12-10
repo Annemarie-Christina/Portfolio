@@ -2399,7 +2399,7 @@
   overflow-x: hidden;
   scroll-behavior: smooth;
   box-sizing: border-box;
-  animation: fadeIn 0.25s ease;
+  opacity: 1;
 
   .logo-container {
     &:hover {

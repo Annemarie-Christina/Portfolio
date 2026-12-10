@@ -1,3 +1,4 @@
+<div [hidden]="showLegalNotice()">
 <app-hero
   [currentLang]="currentLang()"
   [activeSection]="activeSection()"
@@ -163,25 +164,20 @@
 
   <div class="projects-container">
     <!-- Centered project tabs -->
-        <div class="projects-tabs">
+    <div class="projects-tabs">
       <div class="project-tab" [class.active]="activeProject() === 1" (click)="setActiveProject(1)">
         <span class="project-num">1.</span>
-        <span class="project-name">Bestell App</span>
+        <span class="project-name">Join</span>
         <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
       </div>
       <div class="project-tab" [class.active]="activeProject() === 2" (click)="setActiveProject(2)">
         <span class="project-num">2.</span>
-        <span class="project-name">Pokedex</span>
+        <span class="project-name">El Pollo Loco</span>
         <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
       </div>
       <div class="project-tab" [class.active]="activeProject() === 3" (click)="setActiveProject(3)">
         <span class="project-num">3.</span>
-        <span class="project-name">El Pollo Loco</span>
-        <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
-      </div>
-      <div class="project-tab" [class.active]="activeProject() === 4" (click)="setActiveProject(4)">
-        <span class="project-num">4.</span>
-        <span class="project-name">Join</span>
+        <span class="project-name">Pokedex</span>
         <span class="project-label-mobile">@if (currentLang() === 'DE') { Projekt } @else { Project }</span>
       </div>
     </div>
@@ -190,283 +186,6 @@
   <div class="project-details-container">
     @switch (activeProject()) {
       @case (1) {
-        <div class="project-details">
-          <div class="project-info-side">
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Über das Projekt</h3>
-                } @else {
-                  <h3>About the project</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Eine interaktive Essensbestell-App, inspiriert von Lieferando. Benutzer können Gerichte durchstöbern, zum Warenkorb hinzufügen, Mengen anpassen und den Gesamtpreis live berechnen lassen.
-                } @else {
-                  An interactive food ordering web app inspired by Lieferando. Users can browse dishes, add items to the shopping cart, adjust quantities, and see the live total price.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Arbeitsorganisation</h3>
-                } @else {
-                  <h3>How I have organised my work process</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Strukturierte Umsetzung mit klarer Trennung von Daten, Logik und Darstellung. Dynamisches Rendern der Speisekarte und des Warenkorbs über modulare JavaScript-Funktionen sowie responsives Design.
-                } @else {
-                  Structured implementation with a clear separation of data, logic, and presentation. Dynamic rendering of the menu and shopping cart using modular JavaScript functions and responsive design.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Was ich gelernt habe</h3>
-                } @else {
-                  <h3>What I have learnt</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Vertiefte Kenntnisse in DOM-Manipulation, Event-Handling und dynamischer Zustandsverwaltung mit reinem JavaScript (Vanilla JS) für einen reibungslosen Bestellprozess.
-                } @else {
-                  Deepened knowledge of DOM manipulation, event handling, and dynamic state management in Vanilla JavaScript for a smooth ordering experience.
-                }
-              </p>
-            </div>
-
-            <div class="project-actions">
-              <a href="https://christina-annemariehalip.developerakademie.net/bestellapp/" target="_blank" class="btn btn-secondary">
-                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
-              </a>
-              <a href="https://github.com/Annemarie-Christina" target="_blank" class="btn btn-primary">GitHub</a>
-            </div>
-          </div>
-
-          <div class="project-media-side">
-            <div class="mobile-project-header">
-              <h2>Bestell App</h2>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
-                HTML, CSS, JavaScript
-              </p>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
-                @if (currentLang() === 'DE') { 3 Wochen } @else { 3 weeks }
-              </p>
-            </div>
-
-            <div class="project-technologies">
-              <span class="tech-title">Technologies:</span>
-              <div class="tech-icons">
-                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
-                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
-                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
-              </div>
-            </div>
-            <div class="project-image-wrapper">
-              <img src="imgs/bestelapp.png" alt="Bestell App Mockup" class="project-img">
-            </div>
-          </div>
-        </div>
-      }
-      @case (2) {
-        <div class="project-details">
-          <div class="project-info-side">
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Über das Projekt</h3>
-                } @else {
-                  <h3>About the project</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Ein interaktives Pokedex, das Daten der RESTful PokeAPI nutzt. Bietet Such- und Filterfunktionen sowie detaillierte Statistiken und Typ-Diagramme der einzelnen Pokémon.
-                } @else {
-                  An interactive Pokédex using data from the RESTful PokéAPI. Features search and filter capabilities, detailed stats, and type diagrams for individual Pokémon.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Arbeitsorganisation</h3>
-                } @else {
-                  <h3>How I have organised my work process</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Strukturierte Entwicklung mit asynchroner Datenverarbeitung und Caching, um API-Aufrufe zu minimieren und die Ladezeiten zu verkürzen.
-                } @else {
-                  Structured development around asynchronous data fetching and caching to minimize API requests and optimize loading performance.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Was ich gelernt habe</h3>
-                } @else {
-                  <h3>What I have learnt</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Beherrschung von asynchronem JavaScript (Promises, async/await), API-Abfragen und dynamischer UI-Generierung basierend auf externen Daten.
-                } @else {
-                  Mastered asynchronous JavaScript (Promises, async/await), API error handling, and dynamic UI rendering based on external live data.
-                }
-              </p>
-            </div>
-
-            <div class="project-actions">
-              <a href="https://christina-annemariehalip.developerakademie.net/Pokedex" target="_blank" class="btn btn-secondary">
-                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
-              </a>
-              <a href="https://github.com/Annemarie-Christina" target="_blank" class="btn btn-primary">GitHub</a>
-            </div>
-          </div>
-
-          <div class="project-media-side">
-            <div class="mobile-project-header">
-              <h2>Pokedex</h2>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
-                HTML, CSS, JavaScript, API
-              </p>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
-                @if (currentLang() === 'DE') { 2 Wochen } @else { 2 weeks }
-              </p>
-            </div>
-
-            <div class="project-technologies">
-              <span class="tech-title">Technologies:</span>
-              <div class="tech-icons">
-                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
-                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
-                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
-                <img src="skill-icons/api.png" alt="REST API" class="tech-icon">
-              </div>
-            </div>
-            <div class="project-image-wrapper">
-              <img src="imgs/pokedex.png" alt="Pokedex Mockup" class="project-img">
-            </div>
-          </div>
-        </div>
-      }
-      @case (3) {
-        <div class="project-details">
-          <div class="project-info-side">
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Über das Projekt</h3>
-                } @else {
-                  <h3>About the project</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Ein klassisches 2D-Jump-and-Run-Spiel, das auf objektorientierter Programmierung basiert. Hilf Pepe, den Boss El Pollo Loco zu besiegen, indem er Salsa-Flaschen wirft, Hindernissen ausweicht und unterwegs alle Münzen einsammelt.
-                } @else {
-                  A classic 2D platformer built on object-oriented programming. Guide Pepe on his quest to defeat the boss, El Pollo Loco, by throwing salsa bottles, dodging obstacles, and collecting coins along the way.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Arbeitsorganisation</h3>
-                } @else {
-                  <h3>How I have organised my work process</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Fokus auf eine modulare, skalierbare Architektur mittels Klassenvererbung. Hohe Codequalität durch präzise Namensgebung, ausführliche JSDoc-Dokumentation und eine strikte Trennung von Spiellogik und Benutzeroberfläche.
-                } @else {
-                  Designed a modular, scalable architecture using class inheritance. Maintained high code quality with clean naming conventions, detailed JSDoc documentation, and a clear separation between logic and presentation layers.
-                }
-              </p>
-            </div>
-
-            <div class="info-block">
-              <div class="block-header">
-                <span class="bullet"></span>
-                @if (currentLang() === 'DE') {
-                  <h3>Was ich gelernt habe</h3>
-                } @else {
-                  <h3>What I have learnt</h3>
-                }
-              </div>
-              <p class="block-desc">
-                @if (currentLang() === 'DE') {
-                  Vertiefung der Kenntnisse in reinem JavaScript (Vanilla JS) und objektorientierten Prinzipien (OOP). Entwicklung einer eigenen Physik-Engine, komplexer Kollisionsabfragen und flüssiger Animationen ohne Frameworks.
-                } @else {
-                  Strengthened my understanding of Vanilla JavaScript and core OOP principles. Successfully engineered custom collision detection, game physics, and smooth rendering loops without using external frameworks.
-                }
-              </p>
-            </div>
-
-            <div class="project-actions">
-              <a href="https://christina-annemariehalip.developerakademie.net/EL%20POLLO%20LOCO/EL%20POLLO%20LOCO/" target="_blank" class="btn btn-secondary">
-                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
-              </a>
-              <a href="https://github.com/Annemarie-Christina/El-Pollo-Loco" target="_blank" class="btn btn-primary">GitHub</a>
-            </div>
-          </div>
-
-          <div class="project-media-side">
-            <div class="mobile-project-header">
-              <h2>El Pollo Loco</h2>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
-                HTML, CSS, JavaScript
-              </p>
-              <p>
-                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
-                @if (currentLang() === 'DE') { 3 Wochen } @else { 3 weeks }
-              </p>
-            </div>
-
-            <div class="project-technologies">
-              <span class="tech-title">Technologies:</span>
-              <div class="tech-icons">
-                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
-                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
-                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
-              </div>
-            </div>
-            <div class="project-image-wrapper">
-              <img src="imgs/el_pollo_loco.png" alt="El Pollo Loco Gameplay" class="project-img">
-            </div>
-          </div>
-        </div>
-      }
-      @case (4) {
         <div class="project-details">
           <div class="project-info-side">
             <div class="info-block">
@@ -555,6 +274,191 @@
             </div>
             <div class="project-image-wrapper">
               <img src="imgs/join.png" alt="Join Project Mockup" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+      @case (2) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein klassisches 2D-Jump-and-Run-Spiel, das auf objektorientierter Programmierung basiert. Hilf Pepe, den Boss El Pollo Loco zu besiegen, indem er Salsa-Flaschen wirft, Hindernissen ausweicht und unterwegs alle Münzen einsammelt.
+                } @else {
+                  A classic 2D platformer built on object-oriented programming. Guide Pepe on his quest to defeat the boss, El Pollo Loco, by throwing salsa bottles, dodging obstacles, and collecting coins along the way.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Fokus auf eine modulare, skalierbare Architektur mittels Klassenvererbung. Hohe Codequalität durch präzise Namensgebung, ausführliche JSDoc-Dokumentation und eine strikte Trennung von Spiellogik und Benutzeroberfläche.
+                } @else {
+                  Designed a modular, scalable architecture using class inheritance. Maintained high code quality with clean naming conventions, detailed JSDoc documentation, and a clear separation between logic and presentation layers.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Vertiefung der Kenntnisse in reinem JavaScript (Vanilla JS) und objektorientierten Prinzipien (OOP). Entwicklung einer eigenen Physik-Engine, komplexer Kollisionsabfragen und flüssiger Animationen ohne Frameworks.
+                } @else {
+                  Strengthened my understanding of Vanilla JavaScript and core OOP principles. Successfully engineered custom collision detection, game physics, and smooth rendering loops without using external frameworks.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://christina-annemariehalip.developerakademie.net/EL%20POLLO%20LOCO/EL%20POLLO%20LOCO/" target="_blank" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina/el-pollo-loco" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>El Pollo Loco</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                HTML, CSS, JavaScript
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 3 Wochen } @else { 3 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/el_pollo_loco.png" alt="El Pollo Loco Gameplay" class="project-img">
+            </div>
+          </div>
+        </div>
+      }
+      @case (3) {
+        <div class="project-details">
+          <div class="project-info-side">
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Über das Projekt</h3>
+                } @else {
+                  <h3>About the project</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Ein interaktives Pokedex, das Daten der RESTful PokeAPI nutzt. Bietet Such- und Filterfunktionen sowie detaillierte Statistiken und Typ-Diagramme der einzelnen Pokémon.
+                } @else {
+                  An interactive Pokédex using data from the RESTful PokéAPI. Features search and filter capabilities, detailed stats, and type diagrams for individual Pokémon.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Arbeitsorganisation</h3>
+                } @else {
+                  <h3>How I have organised my work process</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Strukturierte Entwicklung mit asynchroner Datenverarbeitung und Caching, um API-Aufrufe zu minimieren und die Ladezeiten zu verkürzen.
+                } @else {
+                  Structured development around asynchronous data fetching and caching to minimize API requests and optimize loading performance.
+                }
+              </p>
+            </div>
+
+            <div class="info-block">
+              <div class="block-header">
+                <span class="bullet"></span>
+                @if (currentLang() === 'DE') {
+                  <h3>Was ich gelernt habe</h3>
+                } @else {
+                  <h3>What I have learnt</h3>
+                }
+              </div>
+              <p class="block-desc">
+                @if (currentLang() === 'DE') {
+                  Beherrschung von asynchronem JavaScript (Promises, async/await), API-Abfragen und dynamischer UI-Generierung basierend auf externen Daten.
+                } @else {
+                  Mastered asynchronous JavaScript (Promises, async/await), API error handling, and dynamic UI rendering based on external live data.
+                }
+              </p>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://christina-annemariehalip.developerakademie.net/Pokedex" target="_blank" class="btn btn-secondary">
+                @if (currentLang() === 'DE') { Live-Test } @else { Live Test }
+              </a>
+              <a href="https://github.com/Annemarie-Christina/Pokedex-" target="_blank" class="btn btn-primary">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-media-side">
+            <div class="mobile-project-header">
+              <h2>Pokedex</h2>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Technologien: } @else { Technologies: }</strong>
+                HTML, CSS, JavaScript, API
+              </p>
+              <p>
+                <strong>@if (currentLang() === 'DE') { Dauer: } @else { Duration: }</strong>
+                @if (currentLang() === 'DE') { 2 Wochen } @else { 2 weeks }
+              </p>
+            </div>
+
+            <div class="project-technologies">
+              <span class="tech-title">Technologies:</span>
+              <div class="tech-icons">
+                <img src="skill-icons/html.png" alt="HTML5" class="tech-icon">
+                <img src="skill-icons/css.png" alt="CSS3" class="tech-icon">
+                <img src="skill-icons/js.png" alt="JavaScript" class="tech-icon">
+                <img src="skill-icons/api.png" alt="REST API" class="tech-icon">
+              </div>
+            </div>
+            <div class="project-image-wrapper">
+              <img src="imgs/pokedex.png" alt="Pokedex Mockup" class="project-img">
             </div>
           </div>
         </div>
@@ -713,9 +617,9 @@
                 <span class="custom-checkmark"></span>
                 <span class="checkbox-text-content">
                   @if (currentLang() === 'DE') {
-                    Ich habe die <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
+                    Ich habe die <a href="/imprint" (click)="toggleLegalNotice(true, $event); $event.stopPropagation()" class="privacy-link">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.
                   } @else {
-                    I've read the <a (click)="toggleLegalNotice(true); $event.preventDefault(); $event.stopPropagation()" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
+                    I've read the <a href="/imprint" (click)="toggleLegalNotice(true, $event); $event.stopPropagation()" class="privacy-link">privacy policy</a> and agree to the processing of my data as outlined.
                   }
                 </span>
               </label>
@@ -755,7 +659,7 @@
   <div class="footer-content">
         <!-- Left Column: Legal Link & Copyright -->
     <div class="footer-left">
-                  <a (click)="toggleLegalNotice(true)" class="legal-link" style="cursor: pointer;">
+                  <a href="/imprint" (click)="toggleLegalNotice(true, $event)" class="legal-link" style="cursor: pointer;">
         @if (currentLang() === 'DE') { Impressum & Datenschutz } @else { Imprint & Privacy }
       </a>
       <p class="copyright">© Annemarie Halip 2026</p>
@@ -800,6 +704,8 @@
         </div>
   </div>
 </footer>
+
+</div>
 
 @if (showLegalNotice()) {
   <div class="modal-overlay" data-lenis-prevent>

@@ -14,25 +14,78 @@ export class App implements OnInit, OnDestroy {
   protected readonly smoothScrollService = inject(SmoothScrollService);
   private readonly http = inject(HttpClient);
   protected readonly title = signal('portfolio-app');
-  protected readonly currentLang = signal<'EN' | 'DE'>('EN');
+  protected readonly currentLang = signal<'EN' | 'DE'>(this.getInitialLanguage());
   protected readonly activeProject = signal<number>(1);
-  protected readonly showLegalNotice = signal(false);
+  protected readonly showLegalNotice = signal(this.isInitialLegalNoticePath());
   protected readonly locationText = signal('');
   protected readonly activeState = signal<'location' | 'remote' | 'relocate'>('location');
   protected readonly isMenuOpen = signal(false);
   protected readonly activeSection = signal<string>('why-me');
   private animTimeoutId: any;
+  private readonly onPopState = () => {
+    const isLegal = this.isLegalNoticePath(window.location.pathname);
+    this.applyLegalNoticeState(isLegal, false);
+  };
 
   ngOnInit() {
+    this.restoreLanguage();
     this.smoothScrollService.init();
     this.startTypewriterAnimation();
+
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      window.addEventListener('popstate', this.onPopState);
+
+      if (this.isLegalNoticePath(window.location.pathname)) {
+        window.scrollTo(0, 0);
+        this.applyLegalNoticeState(true, false);
+      }
+    }
   }
 
   ngOnDestroy() {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('popstate', this.onPopState);
+    }
     this.smoothScrollService.destroy();
     if (this.animTimeoutId) {
       clearTimeout(this.animTimeoutId);
     }
+  }
+
+  private isLegalNoticePath(pathname: string): boolean {
+    const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+    return (
+      normalized === '/imprint' ||
+      normalized === '/impressum' ||
+      normalized === '/privacy' ||
+      normalized === '/legal-notice'
+    );
+  }
+
+  private isInitialLegalNoticePath(): boolean {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    return this.isLegalNoticePath(window.location.pathname);
+  }
+
+  private getInitialLanguage(): 'EN' | 'DE' {
+    try {
+      const saved = window.localStorage?.getItem('portfolio_lang');
+      if (saved === 'DE' || saved === 'EN') {
+        return saved;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return 'EN';
+  }
+
+  private restoreLanguage() {
+    this.currentLang.set(this.getInitialLanguage());
   }
 
   private startTypewriterAnimation() {
@@ -142,19 +195,43 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
-  toggleLegalNotice(show: boolean) {
+  toggleLegalNotice(show: boolean, event?: Event) {
+    if (event) {
+      event.preventDefault();
+    }
+    this.applyLegalNoticeState(show, true);
+  }
+
+  private applyLegalNoticeState(show: boolean, updateHistory: boolean) {
     this.showLegalNotice.set(show);
     if (show) {
       document.body.style.overflow = 'hidden';
       this.smoothScrollService.stop();
+      if (updateHistory && typeof window !== 'undefined' && !this.isLegalNoticePath(window.location.pathname)) {
+        window.history.pushState({ legalNotice: true }, '', '/imprint');
+      }
+      if (typeof document !== 'undefined') {
+        setTimeout(() => {
+          document.querySelector('.modal-overlay')?.scrollTo?.(0, 0);
+          document.querySelector('.modal-scroll-content')?.scrollTo?.(0, 0);
+        }, 0);
+      }
     } else {
       document.body.style.overflow = '';
       this.smoothScrollService.start();
+      if (updateHistory && typeof window !== 'undefined' && this.isLegalNoticePath(window.location.pathname)) {
+        window.history.pushState({}, '', '/');
+      }
     }
   }
 
   setLanguage(lang: 'EN' | 'DE') {
     this.currentLang.set(lang);
+    try {
+      window.localStorage?.setItem('portfolio_lang', lang);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   setActiveProject(id: number) {
@@ -165,7 +242,8 @@ export class App implements OnInit, OnDestroy {
     if (event) {
       event.preventDefault();
     }
-    if (this.showLegalNotice()) {
+    const wasLegalOpen = this.showLegalNotice();
+    if (wasLegalOpen) {
       this.toggleLegalNotice(false);
     }
     if (this.isMenuOpen()) {
@@ -174,21 +252,30 @@ export class App implements OnInit, OnDestroy {
     const cleanId = sectionId.startsWith('#') ? sectionId : `#${sectionId}`;
     const sectionName = cleanId.replace('#', '');
     this.activeSection.set(sectionName);
-    this.smoothScrollService.scrollTo(cleanId);
+    if (wasLegalOpen) {
+      setTimeout(() => this.smoothScrollService.scrollTo(cleanId), 0);
+    } else {
+      this.smoothScrollService.scrollTo(cleanId);
+    }
   }
 
   scrollToTop(event?: Event) {
     if (event) {
       event.preventDefault();
     }
-    if (this.showLegalNotice()) {
+    const wasLegalOpen = this.showLegalNotice();
+    if (wasLegalOpen) {
       this.toggleLegalNotice(false);
     }
     if (this.isMenuOpen()) {
       this.isMenuOpen.set(false);
     }
     this.activeSection.set('why-me');
-    this.smoothScrollService.scrollTo(0);
+    if (wasLegalOpen) {
+      setTimeout(() => this.smoothScrollService.scrollTo(0, { immediate: true }), 0);
+    } else {
+      this.smoothScrollService.scrollTo(0);
+    }
   }
 
   post = {
